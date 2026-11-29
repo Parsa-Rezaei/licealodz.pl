@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const ORIGIN = 'https://kalkulator-liceum-lodz.pl';
+const ORIGIN = 'https://licealodz.pl';
 const FORM = 'https://formspree.io/f/testform';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain', '.xml': 'application/xml' };
 
@@ -67,16 +67,16 @@ async function main() {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(`${ORIGIN}/`);
-  await page.waitForSelector('#profileList button');
+  await page.waitForSelector('#profileList button', { state: 'attached' });
   const txt = sel => page.locator(sel).first().innerText();
-  const profileRow = async name => (await page.locator('#profileList button', { hasText: name }).first().innerText()).replace(/\s+/g, ' ');
+  const profileRow = async name => (await page.locator('#profileList button', { hasText: name }).first().textContent()).replace(/\s+/g, ' ');
 
   check((await txt('#totalScore')) === '148,25', 'domyślny wynik 148,25');
   check((await profileRow('Mat-Fiz')).includes('145,25'), 'Mat-Fiz 145,25');
   check((await profileRow('Biol-Chem')).includes('144,25'), 'Biol-Chem 144,25');
   check((await profileRow('Hum-Prawniczy')).includes('historia + j. angielski'), 'Hum-Prawniczy wybiera historię + angielski');
   for (const [k, n] of [['dream', 6], ['real', 4], ['safe', 19], ['out', 3]]) check((await txt(`#cnt-${k}`)) === String(n), `kategoria ${k} = ${n}`);
-  check((await page.locator('#allSchools tr').count()) === 32, '32 licea w tabeli');
+  check((await page.locator('#schoolList li').count()) === 32, '32 licea na liście');
 
   await page.selectOption('#profileSelect', 'custom');
   await page.selectOption('#custom0', 'his');
@@ -103,17 +103,17 @@ async function main() {
   await page.uncheck('#laureat');
 
   await page.reload();
-  await page.waitForSelector('#profileList button');
+  await page.waitForSelector('#profileList button', { state: 'attached' });
   check((await page.inputValue('#exam-mat')) === '90', 'dane zapamiętane po odświeżeniu');
 
-  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.locator('header [data-action="pdf"]').click()]);
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.locator('aside [data-action="pdf"]').click()]);
   check(dl.suggestedFilename() === 'plan-rekrutacyjny-osmoklasisty-lodz.pdf', 'PDF pobrany');
   const pdfPath = await dl.path();
   check(fs.statSync(pdfPath).size > 20000, 'PDF ma treść');
 
   await page.click('#resetBtn');
   await sleep(100);
-  check((await page.evaluate(() => localStorage.getItem('kalkulator-liceum-lodz-v1') === null || JSON.parse(localStorage.getItem('kalkulator-liceum-lodz-v1')).exam.mat === 70)), '„Wyczyść moje dane” usuwa zapisane dane');
+  check((await page.evaluate(() => localStorage.getItem('licealodz-v1') === null || JSON.parse(localStorage.getItem('licealodz-v1')).exam.mat === 70)), '„Wyczyść moje dane” usuwa zapisane dane');
 
   /* ---------- 2. Bezpieczeństwo strony ---------- */
   check(external.length === 0, `brak zapytań do obcych serwerów: ${JSON.stringify(external)}`);
@@ -128,15 +128,15 @@ async function main() {
   check(ld.join(',') === 'SoftwareApplication,FAQPage', 'JSON-LD poprawny');
 
   // Zmanipulowany localStorage nie może wstrzyknąć kodu ani zepsuć strony.
-  await page.evaluate(() => localStorage.setItem('kalkulator-liceum-lodz-v1', JSON.stringify({
+  await page.evaluate(() => localStorage.setItem('licealodz-v1', JSON.stringify({
     exam: { pol: '<img src=x onerror=alert(1)>', mat: 1e9, obcy: -5 }, grades: { pol: '__proto__', mat: 9, ang: '<b>' },
     profile: '"><script>alert(1)</script>', custom: ['fiz', 'fiz'], konkursy: 999, laureat: 'yes', __proto__: { polluted: 1 },
   })));
   await page.reload();
-  await page.waitForSelector('#profileList button');
+  await page.waitForSelector('#profileList button', { state: 'attached' });
   const tampered = await page.evaluate(() => ({
     pol: document.querySelector('#exam-pol').value, mat: document.querySelector('#exam-mat').value, obcy: document.querySelector('#exam-obcy').value,
-    gPol: document.querySelector('#grade-pol').value, gMat: document.querySelector('#grade-mat').value, gAng: document.querySelector('#grade-ang').value,
+    gPol: document.querySelector('input[name="grade-pol"]:checked').value, gMat: document.querySelector('input[name="grade-mat"]:checked').value, gAng: document.querySelector('input[name="grade-ang"]:checked').value,
     konkursy: document.querySelector('#konkursy').value, laureat: document.querySelector('#laureat').checked, profile: document.querySelector('#profileSelect').value,
   }));
   check(JSON.stringify(tampered) === JSON.stringify({ pol: '75', mat: '100', obcy: '0', gPol: '5', gMat: '5', gAng: '6', konkursy: '18', laureat: false, profile: 'auto' }),
@@ -160,7 +160,7 @@ async function main() {
   const lf = await newContext(browser, { appPatch: s => s.replace("leadEndpoint: '',", `leadEndpoint: '${FORM}',`) });
   const fp = await lf.ctx.newPage();
   await fp.goto(`${ORIGIN}/`);
-  await fp.waitForSelector('#profileList button');
+  await fp.waitForSelector('#profileList button', { state: 'attached' });
   const fill = async (name, email, msg = '') => {
     await fp.fill('input[name="imie"]', name);
     await fp.fill('input[name="email"]', email);
@@ -203,7 +203,7 @@ async function main() {
   const mc = await newContext(browser, { viewport: { width: 390, height: 844 }, mobile: true });
   const mp = await mc.ctx.newPage();
   await mp.goto(`${ORIGIN}/`);
-  await mp.waitForSelector('#profileList button');
+  await mp.waitForSelector('#profileList button', { state: 'attached' });
   check((await mp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, 'brak przewijania w bok na telefonie');
   await mc.ctx.close();
 

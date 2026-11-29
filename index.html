@@ -10,10 +10,10 @@
 <meta name="keywords" content="kalkulator punktów do liceum łódź, progi punktowe licea łódź 2026, rekrutacja do liceum łódź 2026/2027, egzamin ósmoklasisty punkty, kalkulator rekrutacyjny łódź">
 <link rel="canonical" href="https://licealodz.pl/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:site_name" content="Kalkulator Liceum Łódź">
+<meta property="og:site_name" content="licealodz.pl">
 <meta property="og:title" content="Kalkulator Punktów do Liceum w Łodzi 2026/2027 – Symulator Klas i Progów">
 <meta property="og:description" content="Policz punkty do liceum i sprawdź, do których z 32 łódzkich liceów masz realne szanse. Lista Marzeń, Szkoły Realne, Szkoły Bezpieczne i plan rekrutacyjny w PDF.">
 <meta property="og:url" content="https://licealodz.pl/">
@@ -22,9 +22,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kalkulator Punktów do Liceum w Łodzi 2026/2027">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles.css">
-<script src="assets/app.js" defer></script>
+<meta name="twitter:title" content="Kalkulator Punktów do Liceum w Łodzi 2026/2027 – Symulator Klas i Progów">
+<meta name="twitter:description" content="Policz punkty do liceum i sprawdź, do których z 32 łódzkich liceów masz realne szanse.">
+<meta name="twitter:image" content="https://licealodz.pl/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/affiliates.js" defer></script>
+<script src="/assets/app.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -114,453 +118,478 @@
 }
 </script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased pb-16 md:pb-0">
+<body class="font-sans antialiased pb-20 lg:pb-0">
 
-<a href="#kalkulator" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Przejdź do kalkulatora</a>
+<a href="#kalkulator" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Przejdź do kalkulatora</a>
+<noscript><p class="bg-amber-100 px-4 py-3 text-center text-sm text-ink">Kalkulator wymaga włączonej obsługi JavaScript.</p></noscript>
 
-<noscript><p class="bg-amber-100 px-4 py-3 text-center text-sm text-amber-900">Kalkulator wymaga włączonej obsługi JavaScript w przeglądarce.</p></noscript>
-
-<!-- ============ NAGŁÓWEK ============ -->
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
-    <a href="#" class="flex items-center gap-2 font-bold text-slate-900">
-      <svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4338ca"/><path d="M14 26 32 17l18 9-18 9z" fill="#fff"/><path d="M21 31v9c0 3 5 6 11 6s11-3 11-6v-9l-11 5z" fill="#c7d2fe"/></svg>
-      <span class="leading-tight">Kalkulator Liceum <span class="text-indigo-700">Łódź</span></span>
-    </a>
-    <nav class="hidden items-center gap-5 text-sm font-medium text-slate-600 md:flex" aria-label="Główna nawigacja">
-      <a class="hover:text-indigo-700" href="#kalkulator">Kalkulator</a>
-      <a class="hover:text-indigo-700" href="#wyniki">Twoje licea</a>
-      <a class="hover:text-indigo-700" href="#symulator">Symulator</a>
-      <a class="hover:text-indigo-700" href="#korepetycje">Korepetycje</a>
-      <a class="hover:text-indigo-700" href="#faq">FAQ</a>
+<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
+    <a href="/" class="flex min-h-11 items-center text-lg font-bold tracking-tight">licealodz<span class="text-accent">.pl</span></a>
+    <nav aria-label="Główna nawigacja" class="flex items-center gap-1 text-sm font-medium">
+      <a href="#wyniki" class="flex min-h-11 items-center rounded-lg px-3 hover:bg-gray-100">Progi liceów</a>
+      <a href="#faq" class="hidden min-h-11 items-center rounded-lg px-3 hover:bg-gray-100 sm:flex">Pytania</a>
     </nav>
-    <button type="button" data-action="pdf" class="cursor-pointer rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Plan PDF</button>
   </div>
 </header>
 
 <main>
-<!-- ============ HERO ============ -->
-<section class="bg-linear-to-br from-indigo-800 via-indigo-700 to-violet-700 text-white">
-  <div class="mx-auto max-w-6xl px-4 py-10 md:py-14">
-    <p class="text-sm font-semibold uppercase tracking-wider text-indigo-200">Rekrutacja do szkół średnich · Łódź</p>
-    <h1 class="mt-2 max-w-4xl text-3xl font-extrabold leading-tight text-balance md:text-5xl">Kalkulator punktów do liceum w Łodzi 2026/2027</h1>
-    <p class="mt-2 text-lg font-semibold text-indigo-100 md:text-xl">Symulator klas i progów punktowych – 32 licea w Łodzi</p>
-    <p class="mt-4 max-w-3xl text-indigo-100">Wpisz wyniki egzaminu ósmoklasisty i oceny ze świadectwa tylko raz. Kalkulator przeliczy Twoje punkty dla każdego profilu klasy, sam wybierze najkorzystniejsze przedmioty i pokaże, które łódzkie licea są na Twojej <strong class="text-white">Liście Marzeń</strong>, które są <strong class="text-white">Realne</strong>, a które <strong class="text-white">Bezpieczne</strong>.</p>
-    <ul class="mt-6 flex flex-wrap gap-2 text-sm">
-      <li class="rounded-full bg-white/15 px-3 py-1">32 licea ogólnokształcące</li>
-      <li class="rounded-full bg-white/15 px-3 py-1">Przelicznik wg Dz. U. 2025 poz. 464</li>
-      <li class="rounded-full bg-white/15 px-3 py-1">Bez logowania, za darmo</li>
-      <li class="rounded-full bg-white/15 px-3 py-1">Plan rekrutacyjny w PDF</li>
-    </ul>
-    <a href="#kalkulator" class="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-indigo-800 shadow-lg hover:bg-indigo-50">Oblicz swoje punkty
-      <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Z" clip-rule="evenodd"/></svg>
-    </a>
+<section class="mx-auto max-w-5xl px-4 pt-10 pb-8 sm:pt-16">
+  <p class="text-sm font-medium text-muted">Rekrutacja do liceów · Łódź</p>
+  <h1 class="mt-3 max-w-3xl text-[2rem] font-bold leading-tight tracking-tight text-balance sm:text-5xl">Kalkulator punktów do liceum w Łodzi 2026/2027</h1>
+  <p class="mt-4 max-w-2xl text-lg text-muted">Wpisz oceny i wyniki egzaminu ósmoklasisty. Zobaczysz swoje punkty i porównasz je z progami 32 liceów.</p>
+  <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+    <a href="#kalkulator" class="btn btn-primary px-7 text-base">Oblicz punkty</a>
+    <span class="text-sm text-muted">Za darmo · bez logowania · wg Dz.&nbsp;U. 2025 poz.&nbsp;464</span>
   </div>
 </section>
 
-<!-- ============ KALKULATOR ============ -->
-<section id="kalkulator" class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="kalk-h">
-  <div class="flex flex-wrap items-end justify-between gap-3">
-    <div>
-      <h2 id="kalk-h" class="text-2xl font-bold text-slate-900 md:text-3xl">Kalkulator punktów rekrutacyjnych</h2>
-      <p class="mt-1 text-slate-600">Formularz zawiera przykładowe dane – zastąp je swoimi (mogą to być wyniki egzaminu próbnego). Dane zapisują się tylko w Twojej przeglądarce.</p>
-    </div>
-    <button type="button" id="resetBtn" class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Wyczyść moje dane</button>
-  </div>
-
-  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-    <!-- Formularz -->
-    <div class="space-y-6">
-      <!-- Krok 1 -->
-      <fieldset class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-        <legend class="sr-only">Krok 1: Egzamin ósmoklasisty</legend>
-        <div class="flex items-center gap-3">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">1</span>
-          <div>
-            <h3 class="text-lg font-semibold text-slate-900">Egzamin ósmoklasisty <span class="font-normal text-slate-500">(maks. 100 pkt)</span></h3>
-            <p class="text-sm text-slate-500">Wpisz wyniki procentowe (0–100%).</p>
-          </div>
-        </div>
-        <div id="examInputs" class="mt-5 space-y-5"></div>
-        <p class="mt-5 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">Razem za egzamin: <strong id="examTotal" class="tabular-nums text-slate-900">0,00</strong> / 100 pkt</p>
-      </fieldset>
-
-      <!-- Krok 2 -->
-      <fieldset class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-        <legend class="sr-only">Krok 2: Oceny na świadectwie</legend>
-        <div class="flex items-center gap-3">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">2</span>
-          <div>
-            <h3 class="text-lg font-semibold text-slate-900">Oceny na świadectwie <span class="font-normal text-slate-500">(maks. 72 pkt)</span></h3>
-            <p class="text-sm text-slate-500">Polski i matematyka liczą się zawsze. Dwa pozostałe przedmioty wskazuje szkoła dla danej klasy – dlatego podaj wszystkie oceny.</p>
-          </div>
-        </div>
-        <div id="gradeInputs" class="mt-5 grid gap-4 sm:grid-cols-2"></div>
-        <p class="mt-4 text-xs text-slate-500">Punkty za oceny: celujący 18 · bardzo dobry 17 · dobry 14 · dostateczny 8 · dopuszczający 2.</p>
-      </fieldset>
-
-      <!-- Krok 3 -->
-      <fieldset class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-        <legend class="sr-only">Krok 3: Osiągnięcia i punkty dodatkowe</legend>
-        <div class="flex items-center gap-3">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">3</span>
-          <div>
-            <h3 class="text-lg font-semibold text-slate-900">Osiągnięcia <span class="font-normal text-slate-500">(maks. 28 pkt)</span></h3>
-            <p class="text-sm text-slate-500">Wyróżnienie, wolontariat i konkursy wpisane na świadectwo.</p>
-          </div>
-        </div>
-        <div class="mt-5 space-y-4">
-          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3 hover:bg-slate-50">
-            <input type="checkbox" id="wyroznienie" class="mt-1 h-5 w-5 shrink-0 accent-indigo-600">
-            <span><span class="font-medium">Świadectwo z wyróżnieniem (czerwony pasek)</span> <span class="font-semibold text-indigo-700">+7 pkt</span><br><span class="text-sm text-slate-500">Średnia ocen co najmniej 4,75 i co najmniej bardzo dobre zachowanie.</span></span>
-          </label>
-          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3 hover:bg-slate-50">
-            <input type="checkbox" id="wolontariat" class="mt-1 h-5 w-5 shrink-0 accent-indigo-600">
-            <span><span class="font-medium">Wolontariat / aktywność społeczna</span> <span class="font-semibold text-indigo-700">+3 pkt</span><br><span class="text-sm text-slate-500">Tylko jeśli jest wpisana na świadectwo.</span></span>
-          </label>
-          <div class="rounded-xl border border-slate-200 p-3">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <label for="konkursy" class="font-medium">Konkursy kuratoryjne i inne osiągnięcia <span class="text-sm font-normal text-slate-500">(0–18 pkt)</span></label>
-              <input type="number" id="konkursy" min="0" max="18" step="1" inputmode="numeric" class="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-right tabular-nums focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200">
-            </div>
-            <details class="mt-2 text-sm text-slate-600">
-              <summary class="inline-flex cursor-pointer items-center gap-1 font-medium text-indigo-700">Ile punktów za konkursy? <svg class="chev h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" clip-rule="evenodd"/></svg></summary>
-              <ul class="mt-2 list-disc space-y-1 pl-5">
-                <li>Konkursy przedmiotowe organizowane przez kuratora oświaty: finalista konkursu przedmiotowego – 10 pkt; laureat konkursu tematycznego lub interdyscyplinarnego – 7 pkt; finalista konkursu tematycznego lub interdyscyplinarnego – 5 pkt.</li>
-                <li>Konkursy wojewódzkie i ponadwojewódzkie innych organizatorów: finalista konkursu przedmiotowego – 7 pkt; laureat konkursu tematycznego – 5 pkt; finalista konkursu tematycznego – 3 pkt (za dwa lub więcej tytułów odpowiednio 10 / 7 / 5 pkt).</li>
-                <li>Wysokie miejsce w zawodach wiedzy, artystycznych lub sportowych: międzynarodowe – 4 pkt, krajowe – 3 pkt, wojewódzkie – 2 pkt, powiatowe – 1 pkt.</li>
-                <li>Łącznie za osiągnięcia maksymalnie 18 pkt. Wiążący jest regulamin rekrutacji i wykaz konkursów ogłoszony przez Łódzkiego Kuratora Oświaty.</li>
-              </ul>
-            </details>
-          </div>
-          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 hover:bg-amber-100/60">
-            <input type="checkbox" id="laureat" class="mt-1 h-5 w-5 shrink-0 accent-amber-600">
-            <span><span class="font-medium">Laureat konkursu kuratoryjnego – przyjęcie poza kolejnością (200 pkt)</span><br><span class="text-sm text-slate-600">Laureat konkursu przedmiotowego o zasięgu wojewódzkim lub ponadwojewódzkim albo laureat/finalista ogólnopolskiej olimpiady przedmiotowej jest przyjmowany w pierwszej kolejności (art. 132 Prawa oświatowego).</span></span>
-          </label>
-        </div>
-      </fieldset>
-    </div>
-
-    <!-- Podsumowanie -->
-    <aside class="lg:sticky lg:top-20 lg:self-start" aria-labelledby="sum-h">
-      <div class="overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-md">
-        <div class="bg-indigo-700 px-5 py-4 text-white">
-          <h3 id="sum-h" class="text-sm font-semibold uppercase tracking-wide text-indigo-200">Twój wynik rekrutacyjny</h3>
-          <p class="mt-1 flex items-baseline gap-2" aria-live="polite"><span id="totalScore" class="text-5xl font-extrabold tabular-nums">0</span><span class="text-indigo-200">/ 200 pkt</span></p>
-          <p id="totalProfile" class="mt-1 text-sm text-indigo-100"></p>
-        </div>
-        <div class="space-y-4 p-5">
-          <div id="laureatNote" class="hidden rounded-lg bg-amber-50 p-3 text-sm text-amber-900"></div>
-          <div id="breakdown" class="space-y-2 text-sm"></div>
-
-          <div>
-            <label for="profileSelect" class="block text-sm font-semibold text-slate-900">Porównuj licea dla profilu klasy</label>
-            <select id="profileSelect" class="mt-1 w-full cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200"></select>
-            <div id="customPair" class="mt-2 hidden grid-cols-2 gap-2">
-              <label class="text-xs text-slate-600">Przedmiot 3<select id="custom0" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"></select></label>
-              <label class="text-xs text-slate-600">Przedmiot 4<select id="custom1" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"></select></label>
-            </div>
-          </div>
-
-          <div>
-            <h4 class="text-sm font-semibold text-slate-900">Twoje punkty w każdym profilu</h4>
-            <p class="text-xs text-slate-500">Kliknij profil, aby porównać z nim licea. Kalkulator wybiera najkorzystniejszy typowy układ przedmiotów.</p>
-            <ul id="profileList" class="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200"></ul>
-          </div>
-
-          <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-            <a href="#wyniki" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-700">Zobacz dopasowane licea</a>
-            <button type="button" data-action="pdf" class="cursor-pointer rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-800 hover:bg-indigo-100">Pobierz plan rekrutacyjny (PDF)</button>
-          </div>
-        </div>
-      </div>
-    </aside>
-  </div>
-</section>
-
-<!-- ============ WYNIKI / KATEGORIE ============ -->
-<section id="wyniki" class="border-y border-slate-200 bg-white" aria-labelledby="wyn-h">
-  <div class="mx-auto max-w-6xl px-4 py-10">
+<section id="kalkulator" class="border-t border-line bg-gray-50/60" aria-labelledby="kalk-h">
+  <div class="mx-auto max-w-5xl px-4 py-12">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 id="wyn-h" class="text-2xl font-bold text-slate-900 md:text-3xl">Twoje licea w Łodzi</h2>
-        <p id="resultsLead" class="mt-1 text-slate-600"></p>
+        <h2 id="kalk-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Kalkulator punktów rekrutacyjnych</h2>
+        <p class="mt-1 text-muted">Wpisaliśmy przykład – zmień na swoje dane. Zostają tylko w Twojej przeglądarce.</p>
       </div>
-      <button type="button" id="shareBtn" class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Udostępnij kalkulator</button>
+      <button type="button" id="resetBtn" class="btn btn-ghost text-sm">Wyczyść moje dane</button>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
-      <section class="rounded-2xl border border-violet-200 bg-violet-50/60 p-4" aria-labelledby="cat-dream-h">
-        <h3 id="cat-dream-h" class="flex items-center justify-between gap-2 text-lg font-bold text-violet-900">Lista Marzeń <span id="cnt-dream" class="rounded-full bg-violet-600 px-2.5 py-0.5 text-sm text-white">0</span></h3>
-        <p class="text-sm text-violet-800">Próg do +10 pkt powyżej wyniku – warto walczyć na 1. pozycji.</p>
-        <ul id="cat-dream" class="mt-3 space-y-3"></ul>
-      </section>
-      <section class="rounded-2xl border border-sky-200 bg-sky-50/60 p-4" aria-labelledby="cat-real-h">
-        <h3 id="cat-real-h" class="flex items-center justify-between gap-2 text-lg font-bold text-sky-900">Szkoły Realne <span id="cnt-real" class="rounded-full bg-sky-600 px-2.5 py-0.5 text-sm text-white">0</span></h3>
-        <p class="text-sm text-sky-800">Twój wynik mieści się w widełkach progów.</p>
-        <ul id="cat-real" class="mt-3 space-y-3"></ul>
-      </section>
-      <section class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4" aria-labelledby="cat-safe-h">
-        <h3 id="cat-safe-h" class="flex items-center justify-between gap-2 text-lg font-bold text-emerald-900">Szkoły Bezpieczne <span id="cnt-safe" class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-sm text-white">0</span></h3>
-        <p class="text-sm text-emerald-800">Próg o 20–30 pkt (lub więcej) poniżej Twojego wyniku – bardzo duża szansa przyjęcia w pierwszym etapie rekrutacji.</p>
-        <ul id="cat-safe" class="mt-3 space-y-3"></ul>
-      </section>
-    </div>
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div class="space-y-6">
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-6" aria-labelledby="s1">
+          <h3 id="s1" class="text-lg font-semibold"><span class="text-muted">1.</span> Egzamin ósmoklasisty</h3>
+          <p class="text-sm text-muted">Wynik w procentach (0–100). Maks. 100 pkt.</p>
+          <div class="mt-5 space-y-5">
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <label for="exam-pol" class="font-medium">Język polski</label>
+                <span class="text-sm tabular-nums text-muted">× 0,35 = <strong id="exam-pol-pts" class="text-ink">26,25</strong> pkt</span>
+              </div>
+              <div class="mt-1 flex items-center gap-3">
+                <input type="range" id="exam-pol-range" data-exam="pol" min="0" max="100" step="1" value="75" class="range" aria-label="Język polski – suwak">
+                <div class="relative shrink-0">
+                  <input type="number" id="exam-pol" data-exam="pol" min="0" max="100" step="1" inputmode="numeric" value="75" class="field w-24 pr-8 text-right tabular-nums">
+                  <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">%</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <label for="exam-mat" class="font-medium">Matematyka</label>
+                <span class="text-sm tabular-nums text-muted">× 0,35 = <strong id="exam-mat-pts" class="text-ink">24,50</strong> pkt</span>
+              </div>
+              <div class="mt-1 flex items-center gap-3">
+                <input type="range" id="exam-mat-range" data-exam="mat" min="0" max="100" step="1" value="70" class="range" aria-label="Matematyka – suwak">
+                <div class="relative shrink-0">
+                  <input type="number" id="exam-mat" data-exam="mat" min="0" max="100" step="1" inputmode="numeric" value="70" class="field w-24 pr-8 text-right tabular-nums">
+                  <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">%</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <label for="exam-obcy" class="font-medium">Język obcy nowożytny</label>
+                <span class="text-sm tabular-nums text-muted">× 0,30 = <strong id="exam-obcy-pts" class="text-ink">25,50</strong> pkt</span>
+              </div>
+              <div class="mt-1 flex items-center gap-3">
+                <input type="range" id="exam-obcy-range" data-exam="obcy" min="0" max="100" step="1" value="85" class="range" aria-label="Język obcy nowożytny – suwak">
+                <div class="relative shrink-0">
+                  <input type="number" id="exam-obcy" data-exam="obcy" min="0" max="100" step="1" inputmode="numeric" value="85" class="field w-24 pr-8 text-right tabular-nums">
+                  <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-5 text-sm text-muted">Razem za egzamin: <strong id="examTotal" class="tabular-nums text-ink">76,25</strong> / 100 pkt</p>
+        </section>
 
-    <section class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="cat-out-h">
-      <h3 id="cat-out-h" class="flex items-center justify-between gap-2 text-lg font-bold text-slate-900">Na razie poza zasięgiem <span id="cnt-out" class="rounded-full bg-slate-600 px-2.5 py-0.5 text-sm text-white">0</span></h3>
-      <p class="text-sm text-slate-600">Próg ponad 10 pkt powyżej Twojego wyniku. Sprawdź w <a href="#symulator" class="font-medium text-indigo-700 underline">Symulatorze Korepetycji</a>, ile procent na egzaminie dzieli Cię od tych szkół.</p>
-      <ul id="cat-out" class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
-    </section>
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-6" aria-labelledby="s2">
+          <h3 id="s2" class="text-lg font-semibold"><span class="text-muted">2.</span> Oceny na świadectwie</h3>
+          <p class="text-sm text-muted">Polski i matematyka liczą się zawsze. Dwa kolejne przedmioty wybiera szkoła – dlatego wpisz wszystkie. Maks. 72 pkt.</p>
+          <p class="mt-2 text-xs text-muted">6 = 18 pkt · 5 = 17 · 4 = 14 · 3 = 8 · 2 = 2</p>
+          <div class="mt-5 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+            <fieldset>
+              <legend class="text-sm font-medium">Język polski <span class="text-xs font-normal text-muted">· zawsze liczony</span></legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-pol" value="2" data-grade="pol" aria-label="Język polski: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-pol" value="3" data-grade="pol" aria-label="Język polski: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-pol" value="4" data-grade="pol" aria-label="Język polski: 4 – dobry"><span>4</span></label><label class="seg"><input type="radio" name="grade-pol" value="5" data-grade="pol" aria-label="Język polski: 5 – bardzo dobry" checked><span>5</span></label><label class="seg"><input type="radio" name="grade-pol" value="6" data-grade="pol" aria-label="Język polski: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Matematyka <span class="text-xs font-normal text-muted">· zawsze liczony</span></legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-mat" value="2" data-grade="mat" aria-label="Matematyka: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-mat" value="3" data-grade="mat" aria-label="Matematyka: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-mat" value="4" data-grade="mat" aria-label="Matematyka: 4 – dobry"><span>4</span></label><label class="seg"><input type="radio" name="grade-mat" value="5" data-grade="mat" aria-label="Matematyka: 5 – bardzo dobry" checked><span>5</span></label><label class="seg"><input type="radio" name="grade-mat" value="6" data-grade="mat" aria-label="Matematyka: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Język angielski</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-ang" value="2" data-grade="ang" aria-label="Język angielski: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-ang" value="3" data-grade="ang" aria-label="Język angielski: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-ang" value="4" data-grade="ang" aria-label="Język angielski: 4 – dobry"><span>4</span></label><label class="seg"><input type="radio" name="grade-ang" value="5" data-grade="ang" aria-label="Język angielski: 5 – bardzo dobry"><span>5</span></label><label class="seg"><input type="radio" name="grade-ang" value="6" data-grade="ang" aria-label="Język angielski: 6 – celujący" checked><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Fizyka</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-fiz" value="2" data-grade="fiz" aria-label="Fizyka: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-fiz" value="3" data-grade="fiz" aria-label="Fizyka: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-fiz" value="4" data-grade="fiz" aria-label="Fizyka: 4 – dobry" checked><span>4</span></label><label class="seg"><input type="radio" name="grade-fiz" value="5" data-grade="fiz" aria-label="Fizyka: 5 – bardzo dobry"><span>5</span></label><label class="seg"><input type="radio" name="grade-fiz" value="6" data-grade="fiz" aria-label="Fizyka: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Biologia</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-bio" value="2" data-grade="bio" aria-label="Biologia: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-bio" value="3" data-grade="bio" aria-label="Biologia: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-bio" value="4" data-grade="bio" aria-label="Biologia: 4 – dobry"><span>4</span></label><label class="seg"><input type="radio" name="grade-bio" value="5" data-grade="bio" aria-label="Biologia: 5 – bardzo dobry" checked><span>5</span></label><label class="seg"><input type="radio" name="grade-bio" value="6" data-grade="bio" aria-label="Biologia: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Chemia</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-che" value="2" data-grade="che" aria-label="Chemia: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-che" value="3" data-grade="che" aria-label="Chemia: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-che" value="4" data-grade="che" aria-label="Chemia: 4 – dobry" checked><span>4</span></label><label class="seg"><input type="radio" name="grade-che" value="5" data-grade="che" aria-label="Chemia: 5 – bardzo dobry"><span>5</span></label><label class="seg"><input type="radio" name="grade-che" value="6" data-grade="che" aria-label="Chemia: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Geografia</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-geo" value="2" data-grade="geo" aria-label="Geografia: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-geo" value="3" data-grade="geo" aria-label="Geografia: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-geo" value="4" data-grade="geo" aria-label="Geografia: 4 – dobry"><span>4</span></label><label class="seg"><input type="radio" name="grade-geo" value="5" data-grade="geo" aria-label="Geografia: 5 – bardzo dobry" checked><span>5</span></label><label class="seg"><input type="radio" name="grade-geo" value="6" data-grade="geo" aria-label="Geografia: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Historia</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-his" value="2" data-grade="his" aria-label="Historia: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-his" value="3" data-grade="his" aria-label="Historia: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-his" value="4" data-grade="his" aria-label="Historia: 4 – dobry"><span>4</span></label><label class="seg"><input type="radio" name="grade-his" value="5" data-grade="his" aria-label="Historia: 5 – bardzo dobry" checked><span>5</span></label><label class="seg"><input type="radio" name="grade-his" value="6" data-grade="his" aria-label="Historia: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">WOS</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-wos" value="2" data-grade="wos" aria-label="WOS: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-wos" value="3" data-grade="wos" aria-label="WOS: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-wos" value="4" data-grade="wos" aria-label="WOS: 4 – dobry" checked><span>4</span></label><label class="seg"><input type="radio" name="grade-wos" value="5" data-grade="wos" aria-label="WOS: 5 – bardzo dobry"><span>5</span></label><label class="seg"><input type="radio" name="grade-wos" value="6" data-grade="wos" aria-label="WOS: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+            <fieldset>
+              <legend class="text-sm font-medium">Informatyka</legend>
+              <div class="mt-1.5 flex"><label class="seg"><input type="radio" name="grade-inf" value="2" data-grade="inf" aria-label="Informatyka: 2 – dopuszczający"><span>2</span></label><label class="seg"><input type="radio" name="grade-inf" value="3" data-grade="inf" aria-label="Informatyka: 3 – dostateczny"><span>3</span></label><label class="seg"><input type="radio" name="grade-inf" value="4" data-grade="inf" aria-label="Informatyka: 4 – dobry"><span>4</span></label><label class="seg"><input type="radio" name="grade-inf" value="5" data-grade="inf" aria-label="Informatyka: 5 – bardzo dobry" checked><span>5</span></label><label class="seg"><input type="radio" name="grade-inf" value="6" data-grade="inf" aria-label="Informatyka: 6 – celujący"><span>6</span></label></div>
+            </fieldset>
+          </div>
+        </section>
 
-    <details class="mt-6 rounded-2xl border border-slate-200 bg-white">
-      <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 font-semibold text-slate-900">Tabela: wszystkie 32 licea w Łodzi – progi punktowe
-        <svg class="chev h-5 w-5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" clip-rule="evenodd"/></svg>
-      </summary>
-      <div class="overflow-x-auto px-4 pb-4">
-        <table class="w-full min-w-[640px] text-left text-sm">
-          <caption class="pb-2 text-left text-xs text-slate-500" id="tableCaption"></caption>
-          <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
-            <tr><th class="py-2 pr-3">#</th><th class="py-2 pr-3">Liceum</th><th class="py-2 pr-3">Poziom</th><th class="py-2 pr-3 text-right">Próg min.</th><th class="py-2 pr-3 text-right">Próg maks.</th><th class="py-2 pr-3 text-right">Różnica</th><th class="py-2">Status</th></tr>
-          </thead>
-          <tbody id="allSchools" class="divide-y divide-slate-100"></tbody>
-        </table>
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-6" aria-labelledby="s3">
+          <h3 id="s3" class="text-lg font-semibold"><span class="text-muted">3.</span> Osiągnięcia</h3>
+          <p class="text-sm text-muted">Tylko to, co jest wpisane na świadectwo. Maks. 28 pkt.</p>
+          <div class="mt-4 divide-y divide-line">
+            <label class="switch py-3">
+              <span><span class="font-medium">Świadectwo z paskiem (z wyróżnieniem)</span> <span class="text-muted">+7 pkt</span><br><span class="text-sm text-muted">Średnia min. 4,75 i zachowanie co najmniej bardzo dobre.</span></span>
+              <input type="checkbox" id="wyroznienie">
+            </label>
+            <label class="switch py-3">
+              <span><span class="font-medium">Wolontariat</span> <span class="text-muted">+3 pkt</span><br><span class="text-sm text-muted">Aktywność społeczna wpisana na świadectwo.</span></span>
+              <input type="checkbox" id="wolontariat">
+            </label>
+            <div class="py-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <label for="konkursy"><span class="font-medium">Konkursy i inne osiągnięcia</span> <span class="text-muted">0–18 pkt</span></label>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-step="down" class="btn btn-ghost w-11 px-0" aria-label="Mniej punktów za konkursy">−</button>
+                  <input type="number" id="konkursy" min="0" max="18" step="1" inputmode="numeric" value="0" class="field w-16 text-center tabular-nums">
+                  <button type="button" data-step="up" class="btn btn-ghost w-11 px-0" aria-label="Więcej punktów za konkursy">+</button>
+                </div>
+              </div>
+              <details class="mt-2 text-sm text-muted">
+                <summary class="flex min-h-11 cursor-pointer items-center font-medium text-accent">Ile punktów za konkursy?</summary>
+                <ul class="mt-1 list-disc space-y-1 pl-5">
+                  <li>Konkursy przedmiotowe organizowane przez kuratora oświaty: finalista konkursu przedmiotowego – 10 pkt; laureat konkursu tematycznego lub interdyscyplinarnego – 7 pkt; finalista konkursu tematycznego lub interdyscyplinarnego – 5 pkt.</li>
+                  <li>Konkursy wojewódzkie i ponadwojewódzkie innych organizatorów: finalista konkursu przedmiotowego – 7 pkt; laureat konkursu tematycznego – 5 pkt; finalista konkursu tematycznego – 3 pkt (za dwa lub więcej tytułów odpowiednio 10 / 7 / 5 pkt).</li>
+                  <li>Wysokie miejsce w zawodach wiedzy, artystycznych lub sportowych: międzynarodowe – 4 pkt, krajowe – 3 pkt, wojewódzkie – 2 pkt, powiatowe – 1 pkt.</li>
+                  <li>Łącznie za osiągnięcia maksymalnie 18 pkt. Wiążący jest regulamin rekrutacji i wykaz konkursów ogłoszony przez Łódzkiego Kuratora Oświaty.</li>
+                </ul>
+              </details>
+            </div>
+            <label class="switch py-3">
+              <span><span class="font-medium">Laureat konkursu kuratoryjnego</span> <span class="text-muted">przyjęcie poza kolejnością (200 pkt)</span><br><span class="text-sm text-muted">Także laureat lub finalista olimpiady ogólnopolskiej (art. 132 Prawa oświatowego).</span></span>
+              <input type="checkbox" id="laureat">
+            </label>
+          </div>
+        </section>
       </div>
-    </details>
+
+      <aside class="lg:sticky lg:top-20 lg:self-start" aria-labelledby="sum-h">
+        <div class="rounded-2xl border border-line bg-white p-5 sm:p-6">
+          <h3 id="sum-h" class="text-sm font-medium text-muted">Twój wynik</h3>
+          <p class="mt-1 flex items-baseline gap-2" aria-live="polite"><span id="totalScore" class="text-5xl font-bold tracking-tight tabular-nums">148,25</span><span class="text-muted">/ 200 pkt</span></p>
+          <p id="totalProfile" class="mt-1 min-h-10 text-sm text-muted"></p>
+          <div id="laureatNote" class="mt-3 hidden rounded-xl bg-amber-50 p-3 text-sm"></div>
+          <div id="breakdown" class="mt-5 space-y-3"></div>
+          <div id="summaryCats" class="mt-5 grid grid-cols-3 gap-2"></div>
+
+          <div class="mt-5">
+            <label for="profileSelect" class="block text-sm font-medium">Porównuj z progami dla klasy</label>
+            <select id="profileSelect" class="field mt-1 w-full cursor-pointer text-sm"></select>
+            <div id="customPair" class="mt-2 hidden grid-cols-2 gap-2">
+              <label class="text-xs text-muted">Przedmiot 3<select id="custom0" class="field mt-1 w-full text-sm"></select></label>
+              <label class="text-xs text-muted">Przedmiot 4<select id="custom1" class="field mt-1 w-full text-sm"></select></label>
+            </div>
+          </div>
+          <details class="mt-3">
+            <summary class="flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent">Wynik w każdym profilu klasy</summary>
+            <ul id="profileList" class="mt-1 space-y-1"></ul>
+          </details>
+
+          <div class="mt-4 grid gap-2">
+            <a href="#wyniki" class="btn btn-primary">Porównaj z progami</a>
+            <button type="button" data-action="pdf" class="btn btn-ghost">Pobierz plan PDF</button>
+          </div>
+          <div id="affiliates" class="mt-4 hidden space-y-2"></div>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
-<!-- ============ SYMULATOR KOREPETYCJI ============ -->
-<section id="symulator" class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="sym-h">
-  <h2 id="sym-h" class="text-2xl font-bold text-slate-900 md:text-3xl">Symulator Korepetycji</h2>
-  <p class="mt-1 max-w-3xl text-slate-600">Sprawdź, ile punktów procentowych na egzaminie ósmoklasisty potrzebujesz, żeby odblokować kolejne licea. Każdy 1 punkt procentowy z polskiego lub matematyki to <strong>0,35 pkt</strong>, a z języka obcego <strong>0,30 pkt</strong> – np. +20% z matematyki = <strong>+7,00 pkt</strong>.</p>
-
-  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-      <h3 class="text-lg font-semibold text-slate-900">Co jeśli poprawię wynik?</h3>
-      <div id="simSliders" class="mt-4 space-y-5"></div>
-      <div class="mt-5 rounded-xl bg-indigo-50 p-4">
-        <p class="text-sm text-indigo-900">Wynik po poprawie (<span id="simProfile"></span>):</p>
-        <p class="mt-1 flex flex-wrap items-baseline gap-2"><span id="simScore" class="text-3xl font-extrabold tabular-nums text-indigo-900">0</span><span class="text-indigo-700">pkt</span><span id="simDelta" class="rounded-full bg-indigo-600 px-2 py-0.5 text-sm font-semibold text-white">+0,00</span></p>
-        <div id="simGains" class="mt-3 text-sm text-indigo-900"></div>
+<section id="wyniki" class="border-t border-line" aria-labelledby="wyn-h">
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="wyn-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Twoje licea w Łodzi</h2>
+        <p id="resultsLead" class="mt-1 text-muted"></p>
       </div>
-      <button type="button" id="simReset" class="mt-3 cursor-pointer text-sm font-medium text-indigo-700 underline">Wyzeruj symulację</button>
+      <button type="button" id="shareBtn" class="btn btn-ghost text-sm">Udostępnij</button>
     </div>
+    <ul class="mt-5 grid grid-cols-1 gap-2 text-sm text-muted sm:grid-cols-3">
+      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true"></span><span><strong class="text-ink">Marzenie</strong> – próg do 10 pkt wyżej niż Twój wynik. Warto wpisać na 1. miejsce.</span></li>
+      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span><span><strong class="text-ink">Realna</strong> – mieścisz się w widełkach progów.</span></li>
+      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-green-700" aria-hidden="true"></span><span><strong class="text-ink">Bezpieczna</strong> – próg 20–30 pkt (lub więcej) niżej. Bardzo duża szansa.</span></li>
+    </ul>
+    <div class="mt-6 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filtr liceów">
+      <button type="button" class="tab" data-tab="all" aria-pressed="true">Wszystkie <span id="cnt-all" class="tabular-nums">32</span></button>
+      <button type="button" class="tab" data-tab="dream" aria-pressed="false">Marzenia <span id="cnt-dream" class="tabular-nums">0</span></button>
+      <button type="button" class="tab" data-tab="real" aria-pressed="false">Realne <span id="cnt-real" class="tabular-nums">0</span></button>
+      <button type="button" class="tab" data-tab="safe" aria-pressed="false">Bezpieczne <span id="cnt-safe" class="tabular-nums">0</span></button>
+      <button type="button" class="tab" data-tab="out" aria-pressed="false">Poza zasięgiem <span id="cnt-out" class="tabular-nums">0</span></button>
+    </div>
+    <label for="schoolSearch" class="sr-only">Szukaj liceum</label>
+    <input type="search" id="schoolSearch" maxlength="60" autocomplete="off" placeholder="Szukaj liceum, np. Kopernika" class="field mt-3 w-full sm:max-w-sm">
+    <ul id="schoolList" class="mt-2 divide-y divide-line" aria-live="polite"></ul>
+    <p class="mt-4 text-sm text-muted">Progi to najniższy i najwyższy próg klas w danym liceum z <span data-config="dataYearLabel"></span>. Co roku mogą się zmienić.</p>
+  </div>
+</section>
 
-    <div class="space-y-6">
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-        <h3 class="text-lg font-semibold text-slate-900">Następny poziom łódzkich liceów</h3>
-        <div id="nextTier" class="mt-3 text-sm text-slate-700"></div>
+<section id="symulator" class="border-t border-line bg-gray-50/60" aria-labelledby="sym-h">
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <h2 id="sym-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Symulator Korepetycji</h2>
+    <p class="mt-1 max-w-2xl text-muted">Co da lepszy egzamin? 1% z polskiego lub matematyki = 0,35 pkt, z języka obcego = 0,30 pkt. Na przykład +20% z matematyki to +7 pkt.</p>
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-white p-5 sm:p-6">
+        <h3 class="text-lg font-semibold">Co jeśli poprawię wynik?</h3>
+        <div id="simSliders" class="mt-4 space-y-4"></div>
+        <div class="mt-5 rounded-xl bg-gray-50 p-4">
+          <p class="text-sm text-muted">Wynik po poprawie (<span id="simProfile"></span>)</p>
+          <p class="mt-1 flex flex-wrap items-baseline gap-2"><span id="simScore" class="text-3xl font-bold tabular-nums">0</span><span class="text-muted">pkt</span><span id="simDelta" class="rounded-full bg-ink px-2.5 py-0.5 text-sm font-semibold text-white">+0,00</span></p>
+          <div id="simGains" class="mt-3 text-sm"></div>
+        </div>
+        <button type="button" id="simReset" class="btn btn-ghost mt-3 text-sm">Wyzeruj</button>
       </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-        <h3 class="text-lg font-semibold text-slate-900">Ile brakuje do kolejnych szkół</h3>
-        <p class="text-sm text-slate-500">Potrzebna poprawa wyniku egzaminu (w punktach procentowych), aby osiągnąć najniższy próg szkoły.</p>
-        <div class="mt-3 overflow-x-auto">
-          <table class="w-full min-w-[470px] text-left text-sm">
-            <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
-              <tr><th class="py-2 pr-2">Liceum</th><th class="py-2 pr-2 text-right">Brakuje</th><th class="py-2 pr-2 text-right">Mat.</th><th class="py-2 pr-2 text-right">Pol.</th><th class="py-2 pr-2 text-right">Mat.+Pol.</th><th class="py-2 text-right">Obcy</th></tr>
-            </thead>
-            <tbody id="nextSchools" class="divide-y divide-slate-100"></tbody>
-          </table>
+      <div class="space-y-6">
+        <div class="rounded-2xl border border-line bg-white p-5 sm:p-6">
+          <h3 class="text-lg font-semibold">Następny poziom liceów</h3>
+          <div id="nextTier" class="mt-3 text-sm"></div>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-5 sm:p-6">
+          <h3 class="text-lg font-semibold">Ile brakuje do kolejnych liceów</h3>
+          <p class="text-sm text-muted">O ile procent trzeba poprawić egzamin.</p>
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full min-w-[460px] text-left text-sm">
+              <thead class="border-b border-line text-xs text-muted">
+                <tr><th class="py-2 pr-2 font-medium">Liceum</th><th class="py-2 pr-2 text-right font-medium">Brakuje</th><th class="py-2 pr-2 text-right font-medium">Mat.</th><th class="py-2 pr-2 text-right font-medium">Pol.</th><th class="py-2 pr-2 text-right font-medium">Oba</th><th class="py-2 text-right font-medium">Obcy</th></tr>
+              </thead>
+              <tbody id="nextSchools" class="divide-y divide-line"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-linear-to-r from-indigo-700 to-violet-700 p-6 text-white md:flex-row md:items-center">
-    <div>
-      <p class="text-lg font-bold">Chcesz nadrobić brakujące punkty przed egzaminem?</p>
-      <p class="text-indigo-100">Korepetycje i kursy ósmoklasisty w Łodzi – matematyka, polski, angielski.</p>
-    </div>
-    <div class="flex flex-wrap gap-2">
-      <a href="#korepetycje" data-subject="Matematyka" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-50">Matematyka</a>
-      <a href="#korepetycje" data-subject="Język polski" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-50">Polski</a>
-      <a href="#korepetycje" data-subject="Język angielski" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-50">Angielski</a>
-    </div>
-  </div>
 </section>
 
-<!-- ============ KOREPETYCJE (LEAD) ============ -->
-<section id="korepetycje" class="border-y border-slate-200 bg-white" aria-labelledby="kor-h">
-  <div class="mx-auto max-w-6xl px-4 py-10">
-    <h2 id="kor-h" class="text-2xl font-bold text-slate-900 md:text-3xl">Korepetycje i Kursy Ósmoklasisty w Łodzi</h2>
-    <p class="mt-1 text-lg font-medium text-indigo-700">Matematyka · Język polski · Język angielski</p>
-    <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
+<section id="korepetycje" class="border-t border-line" aria-labelledby="kor-h">
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
       <div>
-        <p class="text-slate-700">Egzamin ósmoklasisty to połowa punktów rekrutacyjnych. Poprawa wyniku z matematyki lub polskiego o 10 punktów procentowych to +3,5 pkt – często tyle dzieli kandydata od wymarzonej klasy. Zostaw kontakt, a odezwie się nauczyciel lub szkoła korepetycji z Łodzi z propozycją zajęć (stacjonarnie albo online).</p>
-        <ul class="mt-4 space-y-2 text-sm text-slate-700">
-          <li class="flex gap-2"><span class="text-indigo-600" aria-hidden="true">✓</span>Zajęcia pod egzamin ósmoklasisty – arkusze CKE, typowe zadania, strategia czasu.</li>
-          <li class="flex gap-2"><span class="text-indigo-600" aria-hidden="true">✓</span>Plan dopasowany do brakujących punktów z kalkulatora.</li>
-          <li class="flex gap-2"><span class="text-indigo-600" aria-hidden="true">✓</span>Zgłoszenie jest bezpłatne i do niczego nie zobowiązuje.</li>
-        </ul>
-        <h3 class="mt-8 text-lg font-semibold text-slate-900">Polecani partnerzy w Łodzi</h3>
-        <div id="partners" class="mt-3 grid gap-3"></div>
+        <h2 id="kor-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Korepetycje i Kursy Ósmoklasisty w Łodzi</h2>
+        <p class="mt-1 text-muted">Matematyka · Język polski · Język angielski</p>
+        <p class="mt-4 text-muted">Egzamin to połowa punktów. +10% z matematyki lub polskiego to +3,5 pkt – często tyle brakuje do wymarzonej klasy. Zostaw kontakt, a odezwie się nauczyciel z Łodzi (stacjonarnie lub online). Zgłoszenie jest bezpłatne.</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <a href="#leadForm" data-subject="Matematyka" class="btn btn-ghost text-sm">Matematyka</a>
+          <a href="#leadForm" data-subject="Język polski" class="btn btn-ghost text-sm">Polski</a>
+          <a href="#leadForm" data-subject="Język angielski" class="btn btn-ghost text-sm">Angielski</a>
+        </div>
       </div>
 
-      <form id="leadForm" method="post" action="#" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6" novalidate>
-        <h3 class="text-lg font-semibold text-slate-900">Zapytaj o korepetycje lub kurs</h3>
-        <p class="text-sm text-slate-500">Formularz wypełnia rodzic lub opiekun (osoba pełnoletnia).</p>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <form id="leadForm" method="post" action="#" class="rounded-2xl border border-line bg-white p-5 sm:p-6" novalidate>
+        <h3 class="text-lg font-semibold">Zapytaj o zajęcia</h3>
+        <p class="text-sm text-muted">Formularz wypełnia rodzic lub opiekun (osoba pełnoletnia).</p>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label class="block text-sm font-medium">Imię rodzica/opiekuna *
-            <input name="imie" required minlength="2" maxlength="60" autocomplete="given-name" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200">
+            <input name="imie" required minlength="2" maxlength="60" autocomplete="given-name" class="field mt-1 w-full">
           </label>
           <label class="block text-sm font-medium">E-mail *
-            <input name="email" type="email" required maxlength="254" autocomplete="email" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200">
+            <input name="email" type="email" required maxlength="254" autocomplete="email" class="field mt-1 w-full">
           </label>
           <label class="block text-sm font-medium">Telefon (opcjonalnie)
-            <input name="telefon" type="tel" maxlength="20" autocomplete="tel" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200">
+            <input name="telefon" type="tel" maxlength="20" autocomplete="tel" class="field mt-1 w-full">
           </label>
           <label class="block text-sm font-medium">Dzielnica
-            <select name="dzielnica" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2">
+            <select name="dzielnica" class="field mt-1 w-full">
               <option>Bałuty</option><option>Górna</option><option>Polesie</option><option selected>Śródmieście</option><option>Widzew</option><option>Poza Łodzią</option>
             </select>
           </label>
         </div>
         <fieldset class="mt-4">
           <legend class="text-sm font-medium">Przedmioty *</legend>
-          <div class="mt-1 flex flex-wrap gap-3 text-sm">
-            <label class="flex items-center gap-2"><input type="checkbox" name="przedmioty" value="Matematyka" class="h-4 w-4 accent-indigo-600">Matematyka</label>
-            <label class="flex items-center gap-2"><input type="checkbox" name="przedmioty" value="Język polski" class="h-4 w-4 accent-indigo-600">Język polski</label>
-            <label class="flex items-center gap-2"><input type="checkbox" name="przedmioty" value="Język angielski" class="h-4 w-4 accent-indigo-600">Język angielski</label>
+          <div class="mt-1 flex flex-wrap gap-x-4 text-sm">
+            <label class="flex min-h-11 items-center gap-2"><input type="checkbox" name="przedmioty" value="Matematyka" class="size-5 accent-ink">Matematyka</label>
+            <label class="flex min-h-11 items-center gap-2"><input type="checkbox" name="przedmioty" value="Język polski" class="size-5 accent-ink">Język polski</label>
+            <label class="flex min-h-11 items-center gap-2"><input type="checkbox" name="przedmioty" value="Język angielski" class="size-5 accent-ink">Język angielski</label>
           </div>
         </fieldset>
-        <label class="mt-4 block text-sm font-medium">Forma zajęć
-          <select name="forma" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2">
+        <label class="mt-3 block text-sm font-medium">Forma zajęć
+          <select name="forma" class="field mt-1 w-full">
             <option>Bez znaczenia</option><option>Stacjonarnie w Łodzi</option><option>Online</option><option>Kurs grupowy</option>
           </select>
         </label>
         <label class="mt-4 block text-sm font-medium">Wiadomość (opcjonalnie)
-          <textarea name="wiadomosc" rows="3" maxlength="1000" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200" placeholder="Np. córka jest w 8 klasie, celujemy w klasę mat-fiz."></textarea>
+          <textarea name="wiadomosc" rows="3" maxlength="1000" class="field mt-1 w-full" placeholder="Np. córka jest w 8 klasie, celujemy w klasę mat-fiz."></textarea>
         </label>
         <input type="hidden" name="wynik_kalkulatora">
         <input type="hidden" name="profil">
         <input type="hidden" name="lista_marzen">
         <label class="hidden" aria-hidden="true">Nie wypełniaj<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-        <label class="mt-4 flex items-start gap-2 text-xs text-slate-600">
-          <input type="checkbox" name="zgoda" value="tak" required class="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600">
-          <span>* Wyrażam zgodę na przetwarzanie podanych danych osobowych przez administratora strony oraz przekazanie ich partnerowi prowadzącemu korepetycje w Łodzi w celu przedstawienia mi oferty zajęć. Zgodę mogę wycofać w każdej chwili. Szczegóły w <button type="button" data-action="privacy" class="cursor-pointer text-indigo-700 underline">polityce prywatności</button>.</span>
+        <label class="mt-4 flex items-start gap-3 text-xs text-muted">
+          <input type="checkbox" name="zgoda" value="tak" required class="mt-0.5 size-5 shrink-0 accent-ink">
+          <span>* Wyrażam zgodę na przetwarzanie podanych danych osobowych przez administratora strony oraz przekazanie ich partnerowi prowadzącemu korepetycje w Łodzi w celu przedstawienia mi oferty zajęć. Zgodę mogę wycofać w każdej chwili. Szczegóły w <button type="button" data-action="privacy" class="link cursor-pointer">polityce prywatności</button>.</span>
         </label>
-        <button type="submit" disabled class="mt-5 w-full cursor-pointer rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">Wyślij zgłoszenie</button>
+        <button type="submit" disabled class="btn btn-primary mt-5 w-full disabled:cursor-not-allowed disabled:opacity-60">Wyślij zgłoszenie</button>
         <p id="leadMsg" class="mt-3 hidden rounded-lg p-3 text-sm" role="status"></p>
       </form>
     </div>
   </div>
 </section>
 
-<!-- ============ ZASADY ============ -->
-<section id="zasady" class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="zas-h">
-  <h2 id="zas-h" class="text-2xl font-bold text-slate-900 md:text-3xl">Jak liczymy punkty do liceum?</h2>
-  <p class="mt-1 max-w-3xl text-slate-600">Przelicznik zgodny z rozporządzeniem Ministra Edukacji z dnia 3 kwietnia 2025 r. w sprawie przeprowadzania postępowania rekrutacyjnego oraz postępowania uzupełniającego (Dz. U. 2025 poz. 464). Maksymalnie można zdobyć 200 punktów.</p>
-  <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p class="text-sm font-semibold uppercase tracking-wide text-indigo-700">Egzamin – do 100 pkt</p>
-      <ul class="mt-3 space-y-1 text-sm text-slate-700">
-        <li>Język polski: wynik % × 0,35 (maks. 35)</li>
-        <li>Matematyka: wynik % × 0,35 (maks. 35)</li>
-        <li>Język obcy nowożytny: wynik % × 0,30 (maks. 30)</li>
-      </ul>
-    </div>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p class="text-sm font-semibold uppercase tracking-wide text-indigo-700">Oceny – do 72 pkt</p>
-      <ul class="mt-3 space-y-1 text-sm text-slate-700">
-        <li>Polski, matematyka + 2 przedmioty wskazane przez szkołę</li>
-        <li>Celujący 18 · bardzo dobry 17 · dobry 14</li>
-        <li>Dostateczny 8 · dopuszczający 2</li>
-      </ul>
-    </div>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p class="text-sm font-semibold uppercase tracking-wide text-indigo-700">Osiągnięcia – do 28 pkt</p>
-      <ul class="mt-3 space-y-1 text-sm text-slate-700">
-        <li>Świadectwo z wyróżnieniem: 7 pkt</li>
-        <li>Wolontariat: 3 pkt</li>
-        <li>Konkursy i inne osiągnięcia: maks. 18 pkt</li>
-      </ul>
+<section id="zasady" class="border-t border-line bg-gray-50/60" aria-labelledby="zas-h">
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <h2 id="zas-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Jak liczymy punkty do liceum?</h2>
+    <p class="mt-1 max-w-3xl text-muted">Zgodnie z rozporządzeniem Ministra Edukacji z dnia 3 kwietnia 2025 r. w sprawie przeprowadzania postępowania rekrutacyjnego oraz postępowania uzupełniającego (Dz. U. 2025 poz. 464). Maksymalnie 200 punktów.</p>
+    <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-line bg-white p-5">
+        <h3 class="font-semibold">Egzamin – do 100 pkt</h3>
+        <ul class="mt-2 space-y-1 text-sm text-muted">
+          <li>Język polski: wynik % × 0,35 (maks. 35)</li>
+          <li>Matematyka: wynik % × 0,35 (maks. 35)</li>
+          <li>Język obcy nowożytny: wynik % × 0,30 (maks. 30)</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5">
+        <h3 class="font-semibold">Oceny – do 72 pkt</h3>
+        <ul class="mt-2 space-y-1 text-sm text-muted">
+          <li>Polski, matematyka + 2 przedmioty wskazane przez szkołę</li>
+          <li>Celujący 18 · bardzo dobry 17 · dobry 14</li>
+          <li>Dostateczny 8 · dopuszczający 2</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5">
+        <h3 class="font-semibold">Osiągnięcia – do 28 pkt</h3>
+        <ul class="mt-2 space-y-1 text-sm text-muted">
+          <li>Świadectwo z wyróżnieniem: 7 pkt</li>
+          <li>Wolontariat: 3 pkt</li>
+          <li>Konkursy i inne osiągnięcia: maks. 18 pkt</li>
+        </ul>
+      </div>
     </div>
   </div>
-  <p class="mt-4 text-sm text-slate-500">Progi szkół w kalkulatorze to najniższy i najwyższy próg spośród oddziałów danej szkoły z <span data-config="dataYearLabel"></span>. Kategorie liczone są względem najniższego progu szkoły.</p>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section id="faq" class="border-t border-slate-200 bg-white" aria-labelledby="faq-h">
-  <div class="mx-auto max-w-4xl px-4 py-10">
-    <h2 id="faq-h" class="text-2xl font-bold text-slate-900 md:text-3xl">Najczęstsze pytania o rekrutację do liceum w Łodzi</h2>
-    <div class="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200">
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Jak obliczyć punkty do liceum w Łodzi w rekrutacji 2026/2027?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Można zdobyć maksymalnie 200 punktów. Do 100 pkt daje egzamin ósmoklasisty: wynik procentowy z języka polskiego × 0,35 + z matematyki × 0,35 + z języka obcego × 0,30. Kolejne 100 pkt to świadectwo: oceny z języka polskiego, matematyki i dwóch przedmiotów wskazanych przez szkołę dla danej klasy (maks. 72 pkt), świadectwo z wyróżnieniem (7 pkt), wolontariat (3 pkt) oraz szczególne osiągnięcia, np. konkursy (maks. 18 pkt). Zasady określa rozporządzenie Ministra Edukacji z 3 kwietnia 2025 r. (Dz. U. 2025 poz. 464).</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Ile punktów dają oceny na świadectwie ósmoklasisty?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Celujący – 18 pkt, bardzo dobry – 17 pkt, dobry – 14 pkt, dostateczny – 8 pkt, dopuszczający – 2 pkt. Liczą się cztery oceny: z języka polskiego, matematyki i dwóch przedmiotów wybranych przez szkołę dla danego oddziału, czyli maksymalnie 72 pkt.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Ile punktów daje świadectwo z czerwonym paskiem i wolontariat?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Świadectwo z wyróżnieniem (czerwony pasek) daje 7 pkt. Otrzymuje je uczeń ze średnią ocen co najmniej 4,75 i co najmniej bardzo dobrą oceną zachowania. Wolontariat, czyli aktywność społeczna wpisana na świadectwo, daje 3 pkt.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Dlaczego mam inną liczbę punktów do różnych klas?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Oprócz języka polskiego i matematyki każda szkoła wskazuje dla każdego oddziału dwa inne przedmioty, których oceny są punktowane. Uczeń z szóstką z angielskiego i czwórką z WOS ma 4 pkt więcej w klasie, która liczy historię i angielski, niż w klasie liczącej historię i WOS.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Ile punktów trzeba mieć, żeby dostać się do najlepszych liceów w Łodzi?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Według danych w kalkulatorze najniższe progi oddziałów w trzech najbardziej obleganych liceach wynosiły: Publiczne LO Politechniki Łódzkiej od 170,90 pkt, I LO im. Mikołaja Kopernika od 169,85 pkt, XXVI LO im. K.K. Baczyńskiego od 160,25 pkt. Progi zmieniają się co roku, więc traktuj je orientacyjnie.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Co oznaczają Lista Marzeń, Szkoły Realne i Szkoły Bezpieczne?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Lista Marzeń to szkoły, których najniższy próg jest maksymalnie 10 pkt wyżej niż Twój wynik. Szkoły Realne to szkoły, w których Twój wynik mieści się w widełkach progów (jest wyższy od najniższego progu o mniej niż 20 pkt). Szkoły Bezpieczne mają najniższy próg co najmniej 20 pkt poniżej Twojego wyniku albo Twój wynik przekracza najwyższy próg w szkole.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Do ilu szkół mogę złożyć wniosek w rekrutacji do szkół średnich?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Zgodnie z art. 156 ustawy Prawo oświatowe kandydat może ubiegać się o przyjęcie do nie więcej niż trzech publicznych szkół ponadpodstawowych, chyba że organ prowadzący dopuści możliwość wyboru większej liczby szkół. We wniosku ustala się kolejność szkół od najbardziej do najmniej preferowanej.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Ile punktów daje poprawa wyniku egzaminu ósmoklasisty?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Każdy punkt procentowy z języka polskiego lub matematyki to 0,35 pkt rekrutacyjnego, a z języka obcego 0,30 pkt. Poprawa wyniku z matematyki o 20 punktów procentowych daje dokładnie 7 pkt rekrutacyjnych.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Co daje tytuł laureata konkursu kuratoryjnego?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Zgodnie z art. 132 ustawy Prawo oświatowe laureaci i finaliści ogólnopolskich olimpiad przedmiotowych oraz laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim są przyjmowani do publicznej szkoły ponadpodstawowej w pierwszej kolejności. Kalkulator pokazuje to jako 200 pkt.</p></details>
-      <details class="group p-4"><summary class="flex cursor-pointer items-start justify-between gap-3 font-semibold text-slate-900">Czy wynik z kalkulatora gwarantuje przyjęcie do liceum?<span class="chev mt-1 text-slate-400 transition-transform" aria-hidden="true">▾</span></summary>
-        <p class="mt-2 text-slate-700">Nie. Kalkulator porównuje Twój wynik z progami z ostatniej rekrutacji. Progi zależą od liczby kandydatów i miejsc, więc zmieniają się co roku. Wiążące są wyłącznie informacje z systemu naboru i od komisji rekrutacyjnej szkoły.</p></details>
+<section id="faq" class="border-t border-line" aria-labelledby="faq-h">
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <h2 id="faq-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Najczęstsze pytania o rekrutację do liceum w Łodzi</h2>
+    <div class="mt-6 divide-y divide-line border-y border-line">
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Jak obliczyć punkty do liceum w Łodzi w rekrutacji 2026/2027?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Można zdobyć maksymalnie 200 punktów. Do 100 pkt daje egzamin ósmoklasisty: wynik procentowy z języka polskiego × 0,35 + z matematyki × 0,35 + z języka obcego × 0,30. Kolejne 100 pkt to świadectwo: oceny z języka polskiego, matematyki i dwóch przedmiotów wskazanych przez szkołę dla danej klasy (maks. 72 pkt), świadectwo z wyróżnieniem (7 pkt), wolontariat (3 pkt) oraz szczególne osiągnięcia, np. konkursy (maks. 18 pkt). Zasady określa rozporządzenie Ministra Edukacji z 3 kwietnia 2025 r. (Dz. U. 2025 poz. 464).</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Ile punktów dają oceny na świadectwie ósmoklasisty?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Celujący – 18 pkt, bardzo dobry – 17 pkt, dobry – 14 pkt, dostateczny – 8 pkt, dopuszczający – 2 pkt. Liczą się cztery oceny: z języka polskiego, matematyki i dwóch przedmiotów wybranych przez szkołę dla danego oddziału, czyli maksymalnie 72 pkt.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Ile punktów daje świadectwo z czerwonym paskiem i wolontariat?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Świadectwo z wyróżnieniem (czerwony pasek) daje 7 pkt. Otrzymuje je uczeń ze średnią ocen co najmniej 4,75 i co najmniej bardzo dobrą oceną zachowania. Wolontariat, czyli aktywność społeczna wpisana na świadectwo, daje 3 pkt.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Dlaczego mam inną liczbę punktów do różnych klas?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Oprócz języka polskiego i matematyki każda szkoła wskazuje dla każdego oddziału dwa inne przedmioty, których oceny są punktowane. Uczeń z szóstką z angielskiego i czwórką z WOS ma 4 pkt więcej w klasie, która liczy historię i angielski, niż w klasie liczącej historię i WOS.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Ile punktów trzeba mieć, żeby dostać się do najlepszych liceów w Łodzi?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Według danych w kalkulatorze najniższe progi oddziałów w trzech najbardziej obleganych liceach wynosiły: Publiczne LO Politechniki Łódzkiej od 170,90 pkt, I LO im. Mikołaja Kopernika od 169,85 pkt, XXVI LO im. K.K. Baczyńskiego od 160,25 pkt. Progi zmieniają się co roku, więc traktuj je orientacyjnie.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Co oznaczają Lista Marzeń, Szkoły Realne i Szkoły Bezpieczne?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Lista Marzeń to szkoły, których najniższy próg jest maksymalnie 10 pkt wyżej niż Twój wynik. Szkoły Realne to szkoły, w których Twój wynik mieści się w widełkach progów (jest wyższy od najniższego progu o mniej niż 20 pkt). Szkoły Bezpieczne mają najniższy próg co najmniej 20 pkt poniżej Twojego wyniku albo Twój wynik przekracza najwyższy próg w szkole.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Do ilu szkół mogę złożyć wniosek w rekrutacji do szkół średnich?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Zgodnie z art. 156 ustawy Prawo oświatowe kandydat może ubiegać się o przyjęcie do nie więcej niż trzech publicznych szkół ponadpodstawowych, chyba że organ prowadzący dopuści możliwość wyboru większej liczby szkół. We wniosku ustala się kolejność szkół od najbardziej do najmniej preferowanej.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Ile punktów daje poprawa wyniku egzaminu ósmoklasisty?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Każdy punkt procentowy z języka polskiego lub matematyki to 0,35 pkt rekrutacyjnego, a z języka obcego 0,30 pkt. Poprawa wyniku z matematyki o 20 punktów procentowych daje dokładnie 7 pkt rekrutacyjnych.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Co daje tytuł laureata konkursu kuratoryjnego?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Zgodnie z art. 132 ustawy Prawo oświatowe laureaci i finaliści ogólnopolskich olimpiad przedmiotowych oraz laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim są przyjmowani do publicznej szkoły ponadpodstawowej w pierwszej kolejności. Kalkulator pokazuje to jako 200 pkt.</p>
+      </details>
+      <details class="py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Czy wynik z kalkulatora gwarantuje przyjęcie do liceum?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
+        <p class="pb-4 text-muted">Nie. Kalkulator porównuje Twój wynik z progami z ostatniej rekrutacji. Progi zależą od liczby kandydatów i miejsc, więc zmieniają się co roku. Wiążące są wyłącznie informacje z systemu naboru i od komisji rekrutacyjnej szkoły.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-line" aria-labelledby="ad-h">
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-gray-400 p-6 sm:flex-row sm:items-center">
+      <div>
+        <h2 id="ad-h" class="text-lg font-semibold">Twoja reklama tutaj</h2>
+        <p class="mt-1 text-muted">Korepetycje, kursy przed egzaminem, szkoła językowa w Łodzi? Dotrzyj do ósmoklasistów i rodziców.</p>
+      </div>
+      <a href="/kontakt.html" class="btn btn-ghost shrink-0">Napisz do nas</a>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ============ STOPKA ============ -->
-<footer class="bg-slate-900 text-slate-300">
-  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-10 text-sm md:grid-cols-3">
-    <div>
-      <p class="font-bold text-white">Kalkulator Liceum Łódź</p>
-      <p class="mt-2">Niezależne, bezpłatne narzędzie dla ósmoklasistów i rodziców z Łodzi. Nie jest stroną urzędu, kuratorium ani żadnej szkoły.</p>
-    </div>
-    <div>
-      <p class="font-semibold text-white">Źródła i zastrzeżenia</p>
-      <p class="mt-2">Zasady punktacji: Dz. U. 2025 poz. 464. Progi z <span data-config="dataYearLabel"></span>, dane orientacyjne (aktualizacja: <span data-config="dataUpdated"></span>). Wyniki mają charakter poglądowy – wiążące są informacje szkół i systemu naboru.</p>
-    </div>
-    <div>
-      <p class="font-semibold text-white">Informacje</p>
-      <ul class="mt-2 space-y-1">
-        <li><button type="button" data-action="privacy" class="cursor-pointer underline hover:text-white">Polityka prywatności</button></li>
-        <li><a href="#korepetycje" class="underline hover:text-white">Współpraca dla szkół korepetycji</a></li>
-        <li id="footerContact" class="hidden">Kontakt: <a class="underline hover:text-white" data-config-mail="ownerEmail"></a></li>
+<footer class="border-t border-line bg-gray-50">
+  <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-muted">
+    <div class="flex flex-col gap-6 sm:flex-row sm:justify-between">
+      <div class="max-w-md">
+        <p class="font-bold text-ink">licealodz<span class="text-accent">.pl</span></p>
+        <p class="mt-2">Niezależne, bezpłatne narzędzie dla ósmoklasistów i rodziców z Łodzi. Nie jest stroną urzędu, kuratorium ani szkoły.</p>
+        <p class="mt-2">Zasady punktacji: Dz. U. 2025 poz. 464. Progi z <span data-config="dataYearLabel"></span>, dane orientacyjne (aktualizacja: <span data-config="dataUpdated"></span>). Wiążące są informacje szkół i systemu naboru.</p>
+      </div>
+      <ul class="flex flex-col">
+        <li><a href="/kontakt.html" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Kontakt / Reklama</a></li>
+        <li><button type="button" data-action="privacy" class="flex min-h-11 cursor-pointer items-center font-medium text-ink underline underline-offset-4">Polityka prywatności</button></li>
       </ul>
     </div>
+    <p class="mt-6 border-t border-line pt-6">Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
+    <p class="mt-2">© <span id="year">2026</span> licealodz.pl</p>
   </div>
-  <p class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">© <span id="year"></span> Kalkulator Liceum Łódź</p>
 </footer>
 
-<!-- Pasek wyniku na telefonie -->
-<div id="mobileBar" class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-indigo-200 bg-white/95 px-4 py-2 shadow-[0_-4px_12px_rgba(0,0,0,.06)] backdrop-blur md:hidden">
-  <div class="leading-tight"><p class="text-xs text-slate-500">Twój wynik</p><p class="font-extrabold tabular-nums text-indigo-800"><span id="mobileScore">0</span> pkt</p></div>
-  <a href="#wyniki" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Twoje licea</a>
+<div id="mobileBar" class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-2.5 lg:hidden">
+  <p class="leading-tight"><span class="block text-xs text-muted">Twój wynik</span><span class="text-lg font-bold tabular-nums"><span id="mobileScore">148,25</span> pkt</span></p>
+  <a href="#wyniki" class="btn btn-primary">Porównaj z progami</a>
 </div>
 
-<!-- Polityka prywatności -->
-<dialog id="privacyDialog" class="m-auto w-[min(42rem,calc(100%_-_2rem))] rounded-2xl p-0 shadow-2xl">
-  <div class="max-h-[80vh] overflow-y-auto p-6 text-sm leading-relaxed text-slate-700">
+<dialog id="privacyDialog" class="m-auto w-[min(42rem,calc(100%_-_2rem))] rounded-2xl p-0">
+  <div class="max-h-[80vh] overflow-y-auto p-6 text-sm leading-relaxed text-muted">
     <div class="flex items-start justify-between gap-4">
-      <h2 class="text-xl font-bold text-slate-900">Polityka prywatności</h2>
-      <button type="button" data-action="close-privacy" class="cursor-pointer rounded-lg px-2 py-1 text-slate-500 hover:bg-slate-100" aria-label="Zamknij">✕</button>
+      <h2 class="text-xl font-bold text-ink">Polityka prywatności</h2>
+      <button type="button" data-action="close-privacy" class="btn btn-ghost w-11 px-0" aria-label="Zamknij">✕</button>
     </div>
-    <h3 class="mt-4 font-semibold text-slate-900">1. Administrator danych</h3>
+    <h3 class="mt-4 font-semibold text-ink">1. Administrator danych</h3>
     <p>Administratorem danych osobowych przekazanych w formularzu jest <span data-config="ownerName"></span>, kontakt: <span data-config="ownerEmail"></span>.</p>
-    <h3 class="mt-4 font-semibold text-slate-900">2. Kalkulator</h3>
+    <h3 class="mt-4 font-semibold text-ink">2. Kalkulator</h3>
     <p>Dane wpisywane do kalkulatora (wyniki egzaminu, oceny, osiągnięcia) są przetwarzane wyłącznie w Twojej przeglądarce i zapisywane w jej pamięci lokalnej (localStorage), aby nie trzeba było wpisywać ich ponownie. Nie są wysyłane na żaden serwer. Plik PDF jest tworzony na Twoim urządzeniu.</p>
-    <h3 class="mt-4 font-semibold text-slate-900">3. Formularz kontaktowy (korepetycje)</h3>
+    <h3 class="mt-4 font-semibold text-ink">3. Formularz kontaktowy (korepetycje)</h3>
     <p>Jeśli wyślesz formularz, przetwarzamy: imię, adres e-mail, numer telefonu (jeśli podasz), dzielnicę, wybrane przedmioty, formę zajęć, treść wiadomości oraz wynik z kalkulatora. Celem jest przedstawienie oferty korepetycji lub kursu. Podstawą prawną jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Dane mogą zostać przekazane partnerowi prowadzącemu zajęcia w Łodzi oraz dostawcy usługi obsługi formularzy. Dane przechowujemy do czasu wycofania zgody, nie dłużej niż 12 miesięcy.</p>
-    <h3 class="mt-4 font-semibold text-slate-900">4. Twoje prawa</h3>
+    <h3 class="mt-4 font-semibold text-ink">4. Twoje prawa</h3>
     <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz prawo do wycofania zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania przed jej wycofaniem). Przysługuje Ci prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale niezbędne do otrzymania odpowiedzi.</p>
-    <h3 class="mt-4 font-semibold text-slate-900">5. Pliki cookies i usługi zewnętrzne</h3>
-    <p>Strona nie ustawia plików cookies i nie pobiera skryptów ani czcionek z innych serwerów – wszystkie pliki są dostarczane z tej samej domeny. Dostawca hostingu przetwarza adres IP i dane techniczne połączenia w celu dostarczenia strony i ochrony przed nadużyciami. Dane z formularza kontaktowego są przesyłane przez usługę <span data-config="formProcessor"></span>; dostawca ten może przetwarzać dane poza Europejskim Obszarem Gospodarczym na podstawie zabezpieczeń przewidzianych w rozdziale V RODO.</p>
-    <h3 class="mt-4 font-semibold text-slate-900">6. Usuwanie danych z przeglądarki</h3>
+    <h3 class="mt-4 font-semibold text-ink">5. Pliki cookies i usługi zewnętrzne</h3>
+    <p>Strona nie ustawia plików cookies i nie pobiera skryptów ani czcionek z innych serwerów. Dostawca hostingu przetwarza adres IP i dane techniczne połączenia w celu dostarczenia strony i ochrony przed nadużyciami. Dane z formularza kontaktowego są przesyłane przez usługę <span data-config="formProcessor"></span>; dostawca ten może przetwarzać dane poza Europejskim Obszarem Gospodarczym na podstawie zabezpieczeń przewidzianych w rozdziale V RODO. Linki partnerskie prowadzą do stron partnerów, które mają własne zasady prywatności.</p>
+    <h3 class="mt-4 font-semibold text-ink">6. Usuwanie danych z przeglądarki</h3>
     <p>Przycisk „Wyczyść moje dane” w kalkulatorze usuwa z pamięci przeglądarki wszystkie zapisane wyniki i oceny.</p>
   </div>
 </dialog>
 
-<div id="toast" class="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 md:bottom-6"></div>
+<div id="toast" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 lg:bottom-6"></div>
 </body>
 </html>

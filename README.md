@@ -73,7 +73,7 @@ W pliku `assets/app.js` znajdź sekcję `const CONFIG = deepFreeze({ ... })` i u
 
 | Pole | Co wpisać |
 |---|---|
-| `siteUrl` | Adres Twojej strony, np. `https://kalkulator-liceum-lodz.pl/` |
+| `siteUrl` | Adres Twojej strony, np. `https://licealodz.pl/` |
 | `leadEndpoint` | Adres formularza z Formspree (np. `https://formspree.io/f/abcdwxyz`) – musi zaczynać się od `https://` |
 | `leadEmail` | Opcjonalnie: e-mail używany, gdy `leadEndpoint` jest pusty |
 | `ownerName`, `ownerEmail` | Dane administratora do polityki prywatności i stopki (użyj osobnego adresu e-mail dla strony) |
@@ -83,9 +83,15 @@ W pliku `assets/app.js` znajdź sekcję `const CONFIG = deepFreeze({ ... })` i u
 
 Jeśli użyjesz innego dostawcy formularza niż Formspree, zmień też `connect-src` w `index.html` (meta CSP) i w `_headers`.
 
+### Kontakt, reklama i linki partnerskie
+
+- `kontakt.html` – jedyne miejsce z numerem telefonu (sekcja „Reklama i współpraca”).
+- `assets/affiliates.js` – linki partnerskie pokazywane tylko pod wynikiem. Pusty `url` = link ukryty. Tylko treści odpowiednie dla dzieci.
+- `404.html`, `llms.txt`, `.well-known/security.txt` – strona błędu i pliki dla wyszukiwarek/AI.
+
 ### Zmiana domeny
 
-Adres `kalkulator-liceum-lodz.pl` występuje w `index.html`, `assets/app.js` (`CONFIG.siteUrl`), `robots.txt` i `sitemap.xml`. Jeśli używasz innej domeny, zamień go wszędzie.
+Adres `licealodz.pl` występuje w `index.html`, `assets/app.js` (`CONFIG.siteUrl`), `robots.txt` i `sitemap.xml`. Jeśli używasz innej domeny, zamień go wszędzie.
 
 ### Aktualizacja progów (co roku po rekrutacji)
 
@@ -144,7 +150,7 @@ HTML5, Tailwind CSS 4 (pre-built into `assets/styles.css`), vanilla JavaScript (
 
 ### Configure before going live
 
-Edit `CONFIG` in `assets/app.js`: `siteUrl`, `leadEndpoint` (Formspree form URL, `https://` only), optional `leadEmail`, `ownerName`, `ownerEmail`, `formProcessor`, `partners`, `dataYearLabel`, `dataUpdated`. If you use a different domain, replace `kalkulator-liceum-lodz.pl` in `index.html`, `assets/app.js`, `robots.txt` and `sitemap.xml`. A different form provider also requires updating `connect-src` in `index.html` and `_headers`.
+Edit `CONFIG` in `assets/app.js`: `siteUrl`, `leadEndpoint` (Formspree form URL, `https://` only), optional `leadEmail`, `ownerName`, `ownerEmail`, `formProcessor`, `partners`, `dataYearLabel`, `dataUpdated`. If you use a different domain, replace `licealodz.pl` in `index.html`, `assets/app.js`, `robots.txt` and `sitemap.xml`. A different form provider also requires updating `connect-src` in `index.html` and `_headers`.
 
 ### Security
 

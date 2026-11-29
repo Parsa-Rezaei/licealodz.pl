@@ -1,0 +1,19 @@
+# licealodz.pl
+
+> Bezpłatny kalkulator punktów do liceów w Łodzi (rekrutacja 2026/2027). Liczy punkty rekrutacyjne (maks. 200) z egzaminu ósmoklasisty, ocen na świadectwie i osiągnięć oraz porównuje wynik z progami 32 łódzkich liceów ogólnokształcących.
+
+## Zasady punktacji (Dz. U. 2025 poz. 464)
+
+- Egzamin ósmoklasisty (maks. 100 pkt): wynik % z języka polskiego × 0,35 + z matematyki × 0,35 + z języka obcego × 0,30.
+- Oceny (maks. 72 pkt): język polski, matematyka i 2 przedmioty wskazane przez szkołę; celujący 18, bardzo dobry 17, dobry 14, dostateczny 8, dopuszczający 2.
+- Świadectwo z wyróżnieniem: 7 pkt. Wolontariat: 3 pkt. Konkursy i inne osiągnięcia: maks. 18 pkt.
+- Laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim oraz laureaci i finaliści olimpiad ogólnopolskich są przyjmowani w pierwszej kolejności (art. 132 Prawa oświatowego).
+
+## Strony
+
+- [Kalkulator punktów do liceum w Łodzi](https://licealodz.pl/): kalkulator, progi 32 liceów, symulator poprawy wyniku, FAQ.
+- [Kontakt i reklama](https://licealodz.pl/kontakt.html)
+
+## Uwagi
+
+Progi pochodzą z rekrutacji 2026 (rok szkolny 2026/2027) i mają charakter orientacyjny. Strona nie jest stroną urzędu, kuratorium ani szkoły.

@@ -1,17 +1,56 @@
-/* Źródło stylów. Po zmianie klas w index.html lub assets/app.js uruchom: npm run build:css */
+/* Źródło stylów. Po zmianie klas w HTML lub assets/app.js uruchom: npm run build:css */
 @import "tailwindcss" source(none);
 @source "../index.html";
+@source "../kontakt.html";
+@source "../404.html";
 @source "../assets/app.js";
 
-@layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; color-scheme: light; }
-  body { background: #f8fafc; }
-  details > summary { list-style: none; }
-  details > summary::-webkit-details-marker { display: none; }
-  dialog::backdrop { background: rgba(15, 23, 42, .55); }
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-line: #e5e7eb;
+  --color-accent: #1d4ed8;
+  --color-accent-dark: #1e40af;
+  --color-accent-soft: #eef3ff;
 }
 
-details[open] .chev { transform: rotate(180deg); }
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { background: #fff; color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  dialog::backdrop { background: rgba(17, 24, 39, .5); }
+  input[type="number"] { -moz-appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+}
+
+@layer components {
+  .btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; padding: .625rem 1.25rem; font-weight: 600; cursor: pointer; transition: background-color .15s, border-color .15s; }
+  .btn-primary { background: var(--color-accent); color: #fff; }
+  .btn-primary:hover { background: var(--color-accent-dark); }
+  .btn-ghost { border: 1px solid var(--color-line); background: #fff; color: var(--color-ink); }
+  .btn-ghost:hover { border-color: var(--color-ink); }
+  .field { min-height: 2.75rem; border: 1px solid #9ca3af; border-radius: .75rem; background: #fff; padding: .5rem .75rem; color: var(--color-ink); }
+  .field:focus { border-color: var(--color-accent); }
+  .range { width: 100%; height: 2.75rem; accent-color: var(--color-ink); cursor: pointer; background: transparent; }
+  .seg { position: relative; display: block; flex: 1 1 0; }
+  .seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .seg span { display: flex; min-height: 2.75rem; align-items: center; justify-content: center; border: 1px solid #9ca3af; background: #fff; font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color .12s, color .12s; }
+  .seg:first-child span { border-radius: .75rem 0 0 .75rem; }
+  .seg:last-child span { border-radius: 0 .75rem .75rem 0; }
+  .seg + .seg span { border-left-width: 0; }
+  .seg input:hover + span { background: #f3f4f6; }
+  .seg input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid var(--color-accent); outline-offset: 2px; position: relative; z-index: 1; }
+  .switch { display: flex; min-height: 2.75rem; cursor: pointer; align-items: center; justify-content: space-between; gap: 1rem; }
+  .switch input { width: 1.5rem; height: 1.5rem; flex-shrink: 0; accent-color: var(--color-ink); cursor: pointer; }
+  .tab { min-height: 2.75rem; white-space: nowrap; border-radius: 999px; border: 1px solid var(--color-line); background: #fff; padding: .5rem 1rem; font-size: .875rem; font-weight: 500; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+  .link { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+}
+
 .toast-enter { animation: toastIn .2s ease-out; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {

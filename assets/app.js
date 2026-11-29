@@ -25,7 +25,7 @@ if (window.top !== window.self) {
    KONFIGURACJA – edytuj tylko tę sekcję (instrukcja w README.md)
    ========================================================================= */
 const CONFIG = deepFreeze({
-  siteName: 'Kalkulator Liceum Łódź',
+  siteName: 'licealodz.pl',
   siteUrl: 'https://licealodz.pl/',
   dataYearLabel: 'rekrutacji 2026 (rok szkolny 2026/2027)',
   dataUpdated: '24.10.2026',
@@ -39,15 +39,12 @@ const CONFIG = deepFreeze({
   ownerEmail: 'parsa.rezaei.2014@gmail.com',
   // Usługa, przez którą wysyłany jest formularz (do polityki prywatności).
   formProcessor: 'Formspree, Inc. (USA)',
-  // Partnerzy (szkoły korepetycji). Adres strony musi zaczynać się od https://
-  // { name: 'Szkoła X', desc: 'Kurs ósmoklasisty z matematyki, Śródmieście i online', url: 'https://example.pl', phone: '+48 600 000 000' }
-  partners: [],
 });
 
 const PDFMAKE_SRC = 'vendor/pdfmake/pdfmake.min.js';
 const VFS_SRC = 'vendor/pdfmake/vfs_fonts.js';
-const STORAGE_KEY = 'kalkulator-liceum-lodz-v1';
-const LEAD_KEY = 'kalkulator-liceum-lodz-lead';
+const STORAGE_KEY = 'licealodz-v1';
+const LEAD_KEY = 'licealodz-lead';
 const LEAD_COOLDOWN_MS = 10 * 60 * 1000;
 const MIN_FILL_MS = 4000;
 const pageOpenedAt = Date.now();
@@ -315,41 +312,20 @@ function hintForGap(st, dH) {
 
 /* =========================================================================
    BUDOWA FORMULARZA
+   Pola egzaminu i ocen są w HTML (szybsze wyświetlenie, brak przesunięć układu).
    ========================================================================= */
 function buildInputs() {
-  setHTML($('#examInputs'), EXAMS.map(e => `
-    <div>
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <label for="exam-${e.id}" class="font-medium text-slate-800">${e.name}</label>
-        <span class="text-sm text-slate-500 tabular-nums">× 0,${e.w} = <strong id="exam-${e.id}-pts" class="text-slate-900">0,00</strong> pkt</span>
-      </div>
-      <div class="mt-2 flex items-center gap-3">
-        <input type="range" id="exam-${e.id}-range" data-exam="${e.id}" min="0" max="100" step="1" class="w-full cursor-pointer accent-indigo-600" aria-label="${e.name} – wynik procentowy (suwak)">
-        <div class="relative shrink-0">
-          <input type="number" id="exam-${e.id}" data-exam="${e.id}" min="0" max="100" step="1" inputmode="numeric" class="w-20 rounded-lg border border-slate-300 bg-white py-1.5 pl-2 pr-6 text-right tabular-nums focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200">
-          <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span>
-        </div>
-      </div>
-    </div>`).join(''));
-
-  const gradeOptions = GRADES.map(g => `<option value="${g}">${g} – ${GRADE_NAMES[g]} (${GRADE_POINTS[g]} pkt)</option>`).join('');
-  setHTML($('#gradeInputs'), SUBJECTS.map(s => `
-    <label class="block">
-      <span class="text-sm font-medium text-slate-800">${s.name}${s.core ? ' <span class="text-xs font-semibold text-indigo-700">· liczony zawsze</span>' : ''}</span>
-      <select id="grade-${s.id}" data-grade="${s.id}" class="mt-1 w-full cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-2 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-200">${gradeOptions}</select>
-    </label>`).join(''));
-
   const extraOpts = EXTRA_SUBJECTS.map(id => `<option value="${id}">${SUBJ[id].short}</option>`).join('');
   setHTML($('#custom0'), extraOpts);
   setHTML($('#custom1'), extraOpts);
 
   setHTML($('#simSliders'), EXAMS.map(e => `
     <div>
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <label for="sim-${e.id}" class="font-medium text-slate-800">${e.name}</label>
-        <span id="sim-${e.id}-txt" class="text-sm tabular-nums text-slate-600"></span>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <label for="sim-${e.id}" class="font-medium">${e.name}</label>
+        <span id="sim-${e.id}-txt" class="text-sm tabular-nums text-muted"></span>
       </div>
-      <input type="range" id="sim-${e.id}" data-sim="${e.id}" min="0" max="100" step="1" value="0" class="mt-2 w-full cursor-pointer accent-violet-600">
+      <input type="range" id="sim-${e.id}" data-sim="${e.id}" min="0" max="100" step="1" value="0" class="range mt-1">
     </div>`).join(''));
 }
 
@@ -358,7 +334,9 @@ function syncInputsFromState() {
     $(`#exam-${e.id}`).value = state.exam[e.id];
     $(`#exam-${e.id}-range`).value = state.exam[e.id];
   }
-  for (const s of SUBJECTS) $(`#grade-${s.id}`).value = String(state.grades[s.id]);
+  for (const s of SUBJECTS) {
+    $$(`input[name="grade-${s.id}"]`).forEach(r => { r.checked = Number(r.value) === state.grades[s.id]; });
+  }
   $('#wyroznienie').checked = state.wyroznienie;
   $('#wolontariat').checked = state.wolontariat;
   $('#laureat').checked = state.laureat;
@@ -370,6 +348,15 @@ function syncInputsFromState() {
 /* =========================================================================
    RENDEROWANIE
    ========================================================================= */
+const CAT_UI = {
+  dream: { label: 'Marzenie', dot: 'bg-amber-600', text: 'text-amber-800' },
+  real: { label: 'Realna', dot: 'bg-accent', text: 'text-accent' },
+  safe: { label: 'Bezpieczna', dot: 'bg-green-700', text: 'text-green-800' },
+  out: { label: 'Poza zasięgiem', dot: 'bg-gray-400', text: 'text-muted' },
+};
+let listFilter = 'all';
+let listQuery = '';
+
 function render() {
   const list = profileResults(state);
   const act = activeProfile(state, list);
@@ -377,9 +364,8 @@ function render() {
   const cats = categorize(sH);
 
   renderExamPoints();
-  renderSummary(list, act);
-  renderCategories(cats, sH, act);
-  renderTable(sH);
+  renderSummary(list, act, cats);
+  renderSchools(cats, sH, act);
   renderSimulator(act, sH);
   updateLeadHidden(act, cats);
   saveState();
@@ -390,33 +376,39 @@ function renderExamPoints() {
   $('#examTotal').textContent = fmt(examH(state.exam));
 }
 
-function bar(label, valueH, maxPts, color) {
+function bar(label, valueH, maxPts) {
   const pct = Math.min(100, (valueH / (maxPts * 100)) * 100);
   return `<div>
-    <div class="flex justify-between text-slate-600"><span>${label}</span><span class="tabular-nums font-semibold text-slate-900">${fmt(valueH)} / ${maxPts}</span></div>
-    <div class="mt-1 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full ${color}" data-width="${num(pct)}"></div></div>
+    <div class="flex justify-between gap-3 text-sm"><span class="text-muted">${label}</span><span class="tabular-nums font-semibold">${fmt(valueH)} <span class="font-normal text-muted">/ ${maxPts}</span></span></div>
+    <div class="mt-1.5 h-1.5 rounded-full bg-gray-100"><div class="h-1.5 rounded-full bg-ink" data-width="${num(pct)}"></div></div>
   </div>`;
 }
 
-function renderSummary(list, act) {
+function renderSummary(list, act, cats) {
   const r = act.res;
   $('#totalScore').textContent = fmt(r.totalH);
   $('#mobileScore').textContent = fmt(r.totalH);
-  $('#totalProfile').textContent = `Profil: ${act.name} · liczone: j. polski, matematyka, ${pairText(r.pair)}`;
+  $('#totalProfile').textContent = `Profil ${act.name}: j. polski, matematyka, ${pairText(r.pair)}`;
   setHTML($('#breakdown'),
-    bar('Egzamin ósmoklasisty', r.examH, 100, 'bg-indigo-600') +
-    bar('Oceny (4 przedmioty)', r.grades * 100, 72, 'bg-violet-500') +
-    bar('Osiągnięcia', r.extras * 100, 28, 'bg-amber-500'));
+    bar('Egzamin ósmoklasisty', r.examH, 100) +
+    bar('Oceny (4 przedmioty)', r.grades * 100, 72) +
+    bar('Osiągnięcia', r.extras * 100, 28));
+
+  setHTML($('#summaryCats'), ['dream', 'real', 'safe'].map(k => `
+    <a href="#wyniki" data-filter="${k}" class="flex min-h-11 flex-col justify-center rounded-xl border border-line px-3 py-2 hover:border-ink">
+      <span class="text-xl font-semibold tabular-nums">${cats[k].length}</span>
+      <span class="flex items-center gap-1.5 text-xs text-muted"><span class="size-2 rounded-full ${CAT_UI[k].dot}" aria-hidden="true"></span>${k === 'dream' ? 'marzenia' : k === 'real' ? 'realne' : 'bezpieczne'}</span>
+    </a>`).join(''));
 
   const note = $('#laureatNote');
   if (state.laureat) {
     note.classList.remove('hidden');
-    setHTML(note, `<strong>Przyjęcie w pierwszej kolejności.</strong> Jako laureat jesteś przyjmowany przed pozostałymi kandydatami – kalkulator traktuje to jak 200 pkt. Twój wynik bez uprawnienia: ${fmt(r.rawH)} pkt.`);
+    setHTML(note, `<strong>Przyjęcie w pierwszej kolejności.</strong> Laureat jest przyjmowany przed innymi kandydatami – liczymy to jako 200 pkt. Twój wynik bez tego: ${fmt(r.rawH)} pkt.`);
   } else note.classList.add('hidden');
 
   const best = bestRealProfile(list);
   const sel = $('#profileSelect');
-  const opts = [`<option value="auto">Automatycznie – najlepszy profil (${esc(best.name)}, ${fmt(best.res.totalH)} pkt)</option>`]
+  const opts = [`<option value="auto">Najlepszy dla mnie (${esc(best.name)}, ${fmt(best.res.totalH)} pkt)</option>`]
     .concat(list.map(p => `<option value="${esc(p.id)}">${esc(p.name)} – ${fmt(p.res.totalH)} pkt</option>`));
   setHTML(sel, opts.join(''));
   sel.value = state.profile;
@@ -427,84 +419,62 @@ function renderSummary(list, act) {
 
   setHTML($('#profileList'), list.map(p => {
     const active = p.id === act.id;
-    return `<li><button type="button" data-profile="${esc(p.id)}" class="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-sm ${active ? 'bg-indigo-50' : 'hover:bg-slate-50'}" aria-pressed="${active}">
-      <span><span class="font-semibold ${active ? 'text-indigo-800' : 'text-slate-900'}">${esc(p.name)}</span><br><span class="text-xs text-slate-500">${esc(pairText(p.res.pair))}</span></span>
-      <span class="tabular-nums font-bold ${active ? 'text-indigo-800' : 'text-slate-800'}">${fmt(p.res.totalH)}</span>
+    return `<li><button type="button" data-profile="${esc(p.id)}" class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm ${active ? 'bg-accent-soft' : 'hover:bg-gray-50'}" aria-pressed="${active}">
+      <span><span class="font-semibold ${active ? 'text-accent' : ''}">${esc(p.name)}</span> <span class="text-muted">· ${esc(pairText(p.res.pair))}</span></span>
+      <span class="tabular-nums font-semibold ${active ? 'text-accent' : ''}">${fmt(p.res.totalH)}</span>
     </button></li>`;
   }).join(''));
+
+  renderAffiliates();
 }
 
-function rangeBar(s, sH) {
-  const L = s.minH / 200, W = Math.max(0.6, (s.maxH - s.minH) / 200), M = Math.min(sH, 20000) / 200;
-  return `<div class="relative mt-2 h-2 rounded-full bg-white ring-1 ring-slate-200" aria-hidden="true">
-    <div class="absolute inset-y-0 rounded-full bg-slate-300" data-left="${num(L)}" data-width="${num(W)}"></div>
-    <div class="absolute -top-1 h-4 w-1 rounded bg-indigo-600" data-left="${num(M)}" data-offset="1"></div>
-  </div>`;
+function renderAffiliates() {
+  const box = $('#affiliates');
+  const items = (Array.isArray(window.LICEA_AFFILIATES) ? window.LICEA_AFFILIATES : [])
+    .map(a => ({ id: String(a && a.id || ''), text: String(a && a.text || '').trim(), url: safeHttpsUrl(a && a.url) }))
+    .filter(a => a.text && a.url);
+  if (!items.length) { box.classList.add('hidden'); box.replaceChildren(); return; }
+  box.classList.remove('hidden');
+  setHTML(box, items.map(a => `
+    <a href="${esc(a.url)}" target="_blank" rel="sponsored noopener" data-affiliate="${esc(a.id)}" class="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line px-4 py-3 hover:border-ink">
+      <span><span class="block text-xs text-muted">link partnerski / reklama</span><span class="font-medium">${esc(a.text)}</span></span>
+      <span aria-hidden="true">→</span>
+    </a>`).join(''));
 }
 
-function schoolCard(s, sH, kind) {
+function schoolDetail(s, sH, kind) {
   const d = s.minH - sH;
-  let detail = '';
-  if (kind === 'dream' || kind === 'out') {
-    detail = `<p class="mt-2 text-sm"><span class="font-semibold text-slate-900">Brakuje ${fmt(d)} pkt</span> <span class="text-slate-600">→ ${esc(hintForGap(state, d))}</span></p>`;
-  } else if (kind === 'real') {
-    detail = `<p class="mt-2 text-sm"><span class="font-semibold text-sky-800">+${fmt(-d)} pkt</span> <span class="text-slate-600">nad najniższym progiem</span></p>`;
-  } else {
-    const band = inSafeBand(sH, s) ? ' <span class="ml-1 rounded bg-emerald-600 px-1.5 py-0.5 text-xs font-semibold text-white">strefa 20–30 pkt</span>' : '';
-    const above = sH >= s.maxH ? ' · powyżej najwyższego progu' : '';
-    detail = `<p class="mt-2 text-sm"><span class="font-semibold text-emerald-800">+${fmt(-d)} pkt zapasu</span><span class="text-slate-600">${above}</span>${band}</p>`;
-  }
-  return `<li class="rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
-    <div class="flex items-start justify-between gap-2">
-      <p class="font-semibold leading-snug text-slate-900" title="${esc(s.name)}">${esc(s.short)}</p>
-      <span class="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold ${TIER_STYLE[s.tier]}">T${s.tier}</span>
-    </div>
-    <p class="text-xs text-slate-500">Progi: ${fmt(s.minH)} – ${fmt(s.maxH)} pkt</p>
-    ${rangeBar(s, sH)}
-    ${detail}
-  </li>`;
+  if (kind === 'dream' || kind === 'out') return `Brakuje <strong class="font-semibold text-ink">${fmt(d)} pkt</strong> – ${esc(hintForGap(state, d))}`;
+  if (kind === 'real') return `<strong class="font-semibold text-ink">+${fmt(-d)} pkt</strong> nad najniższym progiem`;
+  const band = inSafeBand(sH, s) ? ' · strefa 20–30 pkt' : '';
+  const above = sH >= s.maxH ? ' · powyżej najwyższego progu' : '';
+  return `<strong class="font-semibold text-ink">+${fmt(-d)} pkt</strong> zapasu${above}${band}`;
 }
 
-const LIST_LIMIT = 8;
-const expanded = { dream: false, real: false, safe: false };
+function renderSchools(cats, sH, act) {
+  setHTML($('#resultsLead'), `Twój wynik: <strong class="tabular-nums text-ink">${fmt(sH)} pkt</strong> (profil ${esc(act.name)}). Progi z ${esc(CONFIG.dataYearLabel)}.`);
+  for (const k of Object.keys(cats)) $(`#cnt-${k}`).textContent = cats[k].length;
+  $('#cnt-all').textContent = SCHOOLS.length;
+  $$('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === listFilter)));
 
-function renderCategories(cats, sH, act) {
-  setHTML($('#resultsLead'), `Dopasowanie dla wyniku <strong class="tabular-nums text-slate-900">${fmt(sH)} pkt</strong> (profil ${esc(act.name)}: ${esc(pairText(act.res.pair))}). Progi z ${esc(CONFIG.dataYearLabel)}.`);
-  const empty = {
-    dream: 'Brak szkół z progiem do 10 pkt powyżej Twojego wyniku.',
-    real: 'Brak szkół, w których mieścisz się w widełkach.',
-    safe: 'Brak szkół z progiem co najmniej 20 pkt poniżej Twojego wyniku.',
-    out: 'Wszystkie licea są w Twoim zasięgu.',
-  };
-  for (const k of Object.keys(cats)) {
-    const all = cats[k];
-    const limit = k === 'out' || expanded[k] ? all.length : LIST_LIMIT;
-    const more = all.length > limit
-      ? `<li><button type="button" data-expand="${k}" class="w-full cursor-pointer rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Pokaż wszystkie (${all.length})</button></li>`
-      : '';
-    $(`#cnt-${k}`).textContent = all.length;
-    setHTML($(`#cat-${k}`), all.length
-      ? all.slice(0, limit).map(s => schoolCard(s, sH, k)).join('') + more
-      : `<li class="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500">${empty[k]}</li>`);
-  }
-}
+  const q = listQuery.toLocaleLowerCase('pl');
+  const rows = [...SCHOOLS]
+    .map(s => ({ s, k: classify(sH, s) }))
+    .filter(({ s, k }) => (listFilter === 'all' || k === listFilter) && (!q || `${s.short} ${s.name}`.toLocaleLowerCase('pl').includes(q)))
+    .sort((a, b) => b.s.minH - a.s.minH);
 
-function renderTable(sH) {
-  $('#tableCaption').textContent = `Progi z ${CONFIG.dataYearLabel}. Różnica = Twój wynik (${fmt(sH)} pkt) minus najniższy próg.`;
-  const rows = [...SCHOOLS].sort((a, b) => b.minH - a.minH);
-  setHTML($('#allSchools'), rows.map((s, i) => {
-    const k = classify(sH, s);
-    const diff = sH - s.minH;
-    return `<tr>
-      <td class="py-2 pr-3 text-slate-400">${i + 1}</td>
-      <td class="py-2 pr-3 font-medium text-slate-900">${esc(s.name)}</td>
-      <td class="py-2 pr-3"><span class="rounded-md px-1.5 py-0.5 text-xs font-semibold ${TIER_STYLE[s.tier]}">T${s.tier}</span></td>
-      <td class="py-2 pr-3 text-right tabular-nums">${fmt(s.minH)}</td>
-      <td class="py-2 pr-3 text-right tabular-nums">${fmt(s.maxH)}</td>
-      <td class="py-2 pr-3 text-right tabular-nums ${diff >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${diff >= 0 ? '+' : '−'}${fmt(Math.abs(diff))}</td>
-      <td class="py-2"><span class="whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${CATS[k].chip}">${CATS[k].label}</span></td>
-    </tr>`;
-  }).join(''));
+  setHTML($('#schoolList'), rows.length ? rows.map(({ s, k }) => `
+    <li class="flex items-start gap-3 py-4">
+      <span class="mt-2 size-2.5 shrink-0 rounded-full ${CAT_UI[k].dot}" aria-hidden="true"></span>
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h3 class="font-semibold" title="${esc(s.name)}">${esc(s.short)}</h3>
+          <span class="text-sm font-medium ${CAT_UI[k].text}">${CAT_UI[k].label}</span>
+        </div>
+        <p class="text-sm text-muted">Próg ${fmt(s.minH)} – ${fmt(s.maxH)} pkt</p>
+        <p class="mt-1 text-sm text-muted">${schoolDetail(s, sH, k)}</p>
+      </div>
+    </li>`).join('') : '<li class="py-6 text-muted">Brak liceów dla tego filtra.</li>');
 }
 
 function simulatedState() {
@@ -522,7 +492,7 @@ function renderSimulator(act, sH) {
     if (state.sim[e.id] > room) state.sim[e.id] = room;
     slider.value = state.sim[e.id];
     const add = state.sim[e.id];
-    setHTML($(`#sim-${e.id}-txt`), `+${add}% <span class="text-slate-400">(${state.exam[e.id]}% → ${state.exam[e.id] + add}%)</span> = <strong class="text-slate-900">+${fmt(add * e.w)} pkt</strong>`);
+    setHTML($(`#sim-${e.id}-txt`), `+${add}% (${state.exam[e.id]}% → ${state.exam[e.id] + add}%) = <strong class="text-ink">+${fmt(add * e.w)} pkt</strong>`);
   }
   const st2 = simulatedState();
   const act2 = activeProfile(st2, profileResults(st2));
@@ -537,12 +507,12 @@ function renderSimulator(act, sH) {
     if ((before === 'out' || before === 'dream') && (after === 'real' || after === 'safe')) gainedReal.push(s);
     else if (before === 'out' && after === 'dream') gainedDream.push(s);
   }
-  const names = arr => arr.sort((a, b) => b.minH - a.minH).map(s => `<li>${esc(s.short)} <span class="text-indigo-700">(od ${fmt(s.minH)})</span></li>`).join('');
+  const names = arr => arr.sort((a, b) => b.minH - a.minH).map(s => `<li>${esc(s.short)} <span class="text-muted">(od ${fmt(s.minH)})</span></li>`).join('');
   let html = '';
-  if (s2 === sH) html = '<p>Przesuń suwaki, aby zobaczyć, jakie licea odblokujesz.</p>';
+  if (s2 === sH) html = '<p class="text-muted">Przesuń suwaki, aby zobaczyć, jakie licea odblokujesz.</p>';
   else {
-    html += gainedReal.length ? `<p class="font-semibold">Nowe szkoły w Twoim zasięgu (${gainedReal.length}):</p><ul class="mt-1 list-disc pl-5">${names(gainedReal)}</ul>` : '<p>Brak nowych szkół w zasięgu przy tej poprawie.</p>';
-    if (gainedDream.length) html += `<p class="mt-2 font-semibold">Nowe na Liście Marzeń (${gainedDream.length}):</p><ul class="mt-1 list-disc pl-5">${names(gainedDream)}</ul>`;
+    html += gainedReal.length ? `<p class="font-semibold">Nowe licea w zasięgu (${gainedReal.length}):</p><ul class="mt-1 list-disc pl-5">${names(gainedReal)}</ul>` : '<p class="text-muted">Brak nowych liceów w zasięgu przy tej poprawie.</p>';
+    if (gainedDream.length) html += `<p class="mt-3 font-semibold">Nowe marzenia (${gainedDream.length}):</p><ul class="mt-1 list-disc pl-5">${names(gainedDream)}</ul>`;
   }
   setHTML($('#simGains'), html);
 
@@ -553,8 +523,8 @@ function renderSimulator(act, sH) {
   if (curTier === 1) {
     const left = SCHOOLS.filter(s => s.tier === 1 && s.minH > sH).sort((a, b) => a.minH - b.minH);
     setHTML(tierBox, left.length
-      ? `<p>Masz w zasięgu najwyższy poziom (Tier 1: 160+ pkt). Kolejna szkoła: <strong>${esc(left[0].short)}</strong> – brakuje ${fmt(left[0].minH - sH)} pkt (${esc(hintForGap(state, left[0].minH - sH))}).</p>`
-      : '<p>Masz w zasięgu wszystkie licea z najwyższego poziomu (Tier 1). Gratulacje!</p>');
+      ? `<p>Masz w zasięgu najwyższy poziom (160+ pkt). Kolejne liceum: <strong>${esc(left[0].short)}</strong> – brakuje ${fmt(left[0].minH - sH)} pkt (${esc(hintForGap(state, left[0].minH - sH))}).</p>`
+      : '<p>Masz w zasięgu wszystkie licea z najwyższego poziomu.</p>');
   } else {
     const next = TIERS.find(t => t.n === curTier - 1);
     const target = SCHOOLS.filter(s => s.tier === next.n).sort((a, b) => a.minH - b.minH)[0];
@@ -562,12 +532,12 @@ function renderSimulator(act, sH) {
     const room = { mat: headroom(state, 'mat'), pol: headroom(state, 'pol') };
     const m = ppNeeded(dH, 35), both = ppNeeded(dH, 70);
     const cells = [
-      ['Matematyka', m <= room.mat ? `+${m}%` : `niewystarczające (maks. +${room.mat}%)`],
-      ['Język polski', m <= room.pol ? `+${m}%` : `niewystarczające (maks. +${room.pol}%)`],
-      ['Matematyka i polski', both <= Math.min(room.mat, room.pol) ? `po +${both}%` : 'niewystarczające'],
+      ['Matematyka', m <= room.mat ? `+${m}%` : `za mało (maks. +${room.mat}%)`],
+      ['Polski', m <= room.pol ? `+${m}%` : `za mało (maks. +${room.pol}%)`],
+      ['Oba przedmioty', both <= Math.min(room.mat, room.pol) ? `po +${both}%` : 'za mało'],
     ];
-    setHTML(tierBox, `<p>${curTier <= 5 ? `Twój obecny poziom: <strong>Tier ${curTier}</strong>.` : 'Żadne liceum nie jest jeszcze w zasięgu.'} Aby wejść na <strong>${next.label} (${next.range})</strong>, potrzebujesz progu <strong>${esc(target.short)}</strong> – ${fmt(target.minH)} pkt, czyli <strong>+${fmt(dH)} pkt</strong>.</p>
-      <dl class="mt-3 grid gap-2 sm:grid-cols-3">${cells.map(([k, v]) => `<div class="rounded-lg bg-slate-50 p-2"><dt class="text-xs text-slate-500">${k}</dt><dd class="font-semibold tabular-nums text-slate-900">${v}</dd></div>`).join('')}</dl>`);
+    setHTML(tierBox, `<p>Następny poziom: <strong>${next.range}</strong>. Najniższy próg tam ma <strong>${esc(target.short)}</strong> – ${fmt(target.minH)} pkt, czyli <strong>+${fmt(dH)} pkt</strong> więcej.</p>
+      <dl class="mt-3 grid grid-cols-3 gap-2">${cells.map(([k, v]) => `<div class="rounded-lg bg-gray-50 p-2"><dt class="text-xs text-muted">${k}</dt><dd class="font-semibold tabular-nums">${v}</dd></div>`).join('')}</dl>`);
   }
 
   // Kolejne szkoły
@@ -576,41 +546,14 @@ function renderSimulator(act, sH) {
     const dH = s.minH - sH;
     const both = ppBothText(state, dH);
     return `<tr>
-      <td class="py-2 pr-2 font-medium text-slate-900">${esc(s.short)}<br><span class="text-xs font-normal text-slate-500">próg od ${fmt(s.minH)}</span></td>
-      <td class="py-2 pr-2 text-right tabular-nums">${fmt(dH)}</td>
-      <td class="py-2 pr-2 text-right tabular-nums">${ppCell(dH, 35, headroom(state, 'mat'))}</td>
-      <td class="py-2 pr-2 text-right tabular-nums">${ppCell(dH, 35, headroom(state, 'pol'))}</td>
-      <td class="py-2 pr-2 text-right tabular-nums">${both || '<span class="text-slate-400">—</span>'}</td>
-      <td class="py-2 text-right tabular-nums">${ppCell(dH, 30, headroom(state, 'obcy'))}</td>
+      <td class="py-2.5 pr-2">${esc(s.short)}<br><span class="text-xs text-muted">próg od ${fmt(s.minH)}</span></td>
+      <td class="py-2.5 pr-2 text-right tabular-nums">${fmt(dH)}</td>
+      <td class="py-2.5 pr-2 text-right tabular-nums">${ppCell(dH, 35, headroom(state, 'mat'))}</td>
+      <td class="py-2.5 pr-2 text-right tabular-nums">${ppCell(dH, 35, headroom(state, 'pol'))}</td>
+      <td class="py-2.5 pr-2 text-right tabular-nums">${both || '<span class="text-muted">—</span>'}</td>
+      <td class="py-2.5 text-right tabular-nums">${ppCell(dH, 30, headroom(state, 'obcy'))}</td>
     </tr>`;
-  }).join('') : '<tr><td colspan="6" class="py-3 text-slate-500">Wszystkie licea są już w Twoim zasięgu.</td></tr>');
-}
-
-function renderPartners() {
-  const box = $('#partners');
-  const partners = CONFIG.partners.filter(p => p && typeof p.name === 'string' && p.name.trim());
-  if (partners.length) {
-    setHTML(box, partners.map(p => {
-      const url = safeHttpsUrl(p.url);
-      const phone = safePhone(p.phone || '');
-      return `
-      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <p class="text-xs font-semibold uppercase tracking-wide text-amber-700">Partner</p>
-        <p class="mt-1 font-semibold text-slate-900">${esc(p.name)}</p>
-        ${p.desc ? `<p class="mt-1 text-sm text-slate-600">${esc(p.desc)}</p>` : ''}
-        <div class="mt-2 flex flex-wrap gap-3 text-sm">
-          ${url ? `<a href="${esc(url)}" target="_blank" rel="sponsored noopener noreferrer" class="font-medium text-indigo-700 underline">Strona partnera</a>` : ''}
-          ${phone ? `<a href="tel:${esc(phone.replace(/[^0-9+]/g, ''))}" class="font-medium text-indigo-700 underline">${esc(phone)}</a>` : ''}
-        </div>
-      </div>`;
-    }).join(''));
-  } else {
-    const mail = isEmail(CONFIG.ownerEmail) ? `<a href="mailto:${esc(CONFIG.ownerEmail)}?subject=${encodeURIComponent('Współpraca – Kalkulator Liceum Łódź')}" class="font-medium text-indigo-700 underline">Napisz do nas</a>` : '';
-    setHTML(box, `<div class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
-      <p class="font-semibold text-slate-900">Prowadzisz korepetycje lub kurs ósmoklasisty w Łodzi?</p>
-      <p class="mt-1">To miejsce może promować Twoją ofertę wśród rodziców ósmoklasistów, którzy właśnie sprawdzają, ilu punktów im brakuje. ${mail}</p>
-    </div>`);
-  }
+  }).join('') : '<tr><td colspan="6" class="py-3 text-muted">Wszystkie licea są już w Twoim zasięgu.</td></tr>');
 }
 
 function updateLeadHidden(act, cats) {
@@ -625,34 +568,38 @@ function updateLeadHidden(act, cats) {
    ========================================================================= */
 let rafId = 0;
 function scheduleRender() { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(render); }
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
 function bindEvents() {
   document.addEventListener('input', e => {
     const t = e.target;
     if (!(t instanceof HTMLInputElement)) return;
-    if (t.dataset.exam && Object.prototype.hasOwnProperty.call(state.exam, t.dataset.exam)) {
+    if (t.dataset.exam && has(state.exam, t.dataset.exam)) {
       if (t.value === '') return;
       const v = clampPct(t.value);
       state.exam[t.dataset.exam] = v;
       const other = t.type === 'range' ? $(`#exam-${t.dataset.exam}`) : $(`#exam-${t.dataset.exam}-range`);
       other.value = v;
       scheduleRender();
-    } else if (t.dataset.sim && Object.prototype.hasOwnProperty.call(state.sim, t.dataset.sim)) {
+    } else if (t.dataset.sim && has(state.sim, t.dataset.sim)) {
       state.sim[t.dataset.sim] = clampInt(t.value, 0, 100);
       scheduleRender();
     } else if (t.id === 'konkursy') {
       if (t.value === '') return;
       state.konkursy = clampInt(t.value, 0, EXTRA_MAX_KONKURSY);
       scheduleRender();
+    } else if (t.id === 'schoolSearch') {
+      listQuery = t.value.slice(0, 60);
+      scheduleRender();
     }
   });
   document.addEventListener('change', e => {
     const t = e.target;
-    if (t.dataset.exam && t.type === 'number' && Object.prototype.hasOwnProperty.call(state.exam, t.dataset.exam)) { t.value = state.exam[t.dataset.exam]; }
+    if (t.dataset.exam && t.type === 'number' && has(state.exam, t.dataset.exam)) { t.value = state.exam[t.dataset.exam]; }
     else if (t.id === 'konkursy') { t.value = state.konkursy; }
-    else if (t.dataset.grade && Object.prototype.hasOwnProperty.call(state.grades, t.dataset.grade)) {
+    else if (t.dataset.grade && has(state.grades, t.dataset.grade)) {
       const g = Number(t.value);
-      if (GRADES.includes(g)) { state.grades[t.dataset.grade] = g; scheduleRender(); }
+      if (t.checked && GRADES.includes(g)) { state.grades[t.dataset.grade] = g; scheduleRender(); }
     }
     else if (['wyroznienie', 'wolontariat', 'laureat'].includes(t.id)) { state[t.id] = Boolean(t.checked); scheduleRender(); }
     else if (t.id === 'profileSelect') { if (PROFILE_IDS.includes(t.value)) { state.profile = t.value; scheduleRender(); } }
@@ -668,10 +615,18 @@ function bindEvents() {
     }
   });
   document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-profile],[data-action],[data-subject],[data-expand]');
+    const btn = e.target.closest('[data-profile],[data-action],[data-subject],[data-tab],[data-filter],[data-step]');
     if (!btn) return;
     if (btn.dataset.profile) { if (PROFILE_IDS.includes(btn.dataset.profile)) { state.profile = btn.dataset.profile; render(); } }
-    else if (btn.dataset.expand) { if (Object.prototype.hasOwnProperty.call(expanded, btn.dataset.expand)) { expanded[btn.dataset.expand] = true; render(); } }
+    else if (btn.dataset.tab || btn.dataset.filter) {
+      const f = btn.dataset.tab || btn.dataset.filter;
+      if (['all', 'dream', 'real', 'safe', 'out'].includes(f)) { listFilter = f; render(); }
+    }
+    else if (btn.dataset.step) {
+      state.konkursy = clampInt(state.konkursy + (btn.dataset.step === 'up' ? 1 : -1), 0, EXTRA_MAX_KONKURSY);
+      $('#konkursy').value = state.konkursy;
+      render();
+    }
     else if (btn.dataset.action === 'pdf') exportPdf(btn);
     else if (btn.dataset.action === 'privacy') openPrivacy();
     else if (btn.dataset.action === 'close-privacy') $('#privacyDialog').close();
@@ -702,7 +657,7 @@ function openPrivacy() {
 function toast(msg) {
   const box = $('#toast');
   const el = document.createElement('div');
-  el.className = 'toast-enter pointer-events-auto max-w-md rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg';
+  el.className = 'toast-enter pointer-events-auto max-w-md rounded-xl bg-ink px-4 py-3 text-sm text-white shadow-lg';
   el.setAttribute('role', 'status');
   el.textContent = msg;
   box.replaceChildren(el);
@@ -996,17 +951,12 @@ function applyConfigText() {
     const key = el.dataset.config;
     el.textContent = Object.prototype.hasOwnProperty.call(CONFIG, key) && typeof CONFIG[key] === 'string' ? CONFIG[key] : '';
   });
-  if (isEmail(CONFIG.ownerEmail)) {
-    $$('[data-config-mail]').forEach(a => { a.href = `mailto:${CONFIG.ownerEmail}`; a.textContent = CONFIG.ownerEmail; });
-    $('#footerContact').classList.remove('hidden');
-  }
   $('#year').textContent = new Date().getFullYear();
 }
 
 buildInputs();
 syncInputsFromState();
 applyConfigText();
-renderPartners();
 bindEvents();
 render();
 })();
