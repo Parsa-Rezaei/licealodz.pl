@@ -123,9 +123,12 @@ async function main() {
   check(!/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/.test(html), 'brak skryptów inline w index.html');
   check(!/\son[a-z]+=/i.test(html), 'brak atrybutów on* (inline event handlers)');
   check(!/style=/.test(html), 'brak atrybutów style w index.html');
-  check(!/https?:\/\/(?!licealodz\.pl|schema\.org|formspree\.io)[a-z0-9.-]+/i.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), 'index.html nie odwołuje się do obcych domen');
-  const ld = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => JSON.parse(s.textContent)['@type']));
-  check(ld.join(',') === 'SoftwareApplication,FAQPage', 'JSON-LD poprawny');
+  check(!/https?:\/\/(?!licealodz\.pl|schema\.org|formspree\.io|isap\.sejm\.gov\.pl|www\.kuratorium\.lodz\.pl|parkowanielodz\.pl)[a-z0-9.-]+/i.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), 'index.html nie odwołuje się do obcych domen');
+  const ld = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).flatMap(s => { const d = JSON.parse(s.textContent); return (d['@graph'] || [d]).map(x => x['@type']); }));
+  check(['WebSite', 'Organization', 'WebApplication', 'WebPage', 'FAQPage'].every(t => ld.includes(t)), 'JSON-LD poprawny: ' + ld.join(','));
+  const faqLd = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => JSON.parse(s.textContent)).find(d => d['@type'] === 'FAQPage').mainEntity.map(q => q.name));
+  const faqVisible = await page.$$eval('#faq summary h3', els => els.map(e => e.textContent.trim()));
+  check(JSON.stringify(faqLd) === JSON.stringify(faqVisible), 'FAQ w JSON-LD = widoczne FAQ (' + faqVisible.length + ')');
 
   // Zmanipulowany localStorage nie może wstrzyknąć kodu ani zepsuć strony.
   await page.evaluate(() => localStorage.setItem('licealodz-v1', JSON.stringify({

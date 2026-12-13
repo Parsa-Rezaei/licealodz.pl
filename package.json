@@ -5,6 +5,7 @@
   "description": "Kalkulator punktów do liceum w Łodzi 2026/2027 – symulator klas i progów punktowych 32 liceów.",
   "license": "UNLICENSED",
   "scripts": {
+    "build": "npm run build:css && node scripts/sitemap.mjs",
     "build:css": "tailwindcss -i src/input.css -o assets/styles.css --minify",
     "test": "node tests/e2e.js"
   },

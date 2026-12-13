@@ -432,7 +432,8 @@ function renderAffiliates() {
   const box = $('#affiliates');
   const items = (Array.isArray(window.LICEA_AFFILIATES) ? window.LICEA_AFFILIATES : [])
     .map(a => ({ id: String(a && a.id || ''), text: String(a && a.text || '').trim(), url: safeHttpsUrl(a && a.url) }))
-    .filter(a => a.text && a.url);
+    .filter(a => a.text && a.url)
+    .slice(0, 2);
   if (!items.length) { box.classList.add('hidden'); box.replaceChildren(); return; }
   box.classList.remove('hidden');
   setHTML(box, items.map(a => `

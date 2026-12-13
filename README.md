@@ -89,6 +89,13 @@ Jeśli użyjesz innego dostawcy formularza niż Formspree, zmień też `connect-
 - `assets/affiliates.js` – linki partnerskie pokazywane tylko pod wynikiem. Pusty `url` = link ukryty. Tylko treści odpowiednie dla dzieci.
 - `404.html`, `llms.txt`, `.well-known/security.txt` – strona błędu i pliki dla wyszukiwarek/AI.
 
+### Podstrony, SEO i build
+
+- Poradniki: `jak-liczyc-punkty.html`, `terminy-rekrutacji-lodz.html`; strony: `o-serwisie.html`, `kontakt.html`, `polityka-prywatnosci.html`, `404.html`.
+- Każda strona ma: unikalny tytuł (50–60 znaków), opis (140–160), canonical, Open Graph/Twitter, JSON-LD z `dateModified` i widoczną datę „Ostatnia aktualizacja”.
+- `npm run build` = style (Tailwind) + `sitemap.xml` generowana ze wszystkich indeksowalnych stron (`scripts/sitemap.mjs`, lastmod = `dateModified`).
+- Po zmianie treści zaktualizuj `dateModified` i datę „Ostatnia aktualizacja” na zmienionej stronie, a potem uruchom `npm run build`.
+
 ### Zmiana domeny
 
 Adres `licealodz.pl` występuje w `index.html`, `assets/app.js` (`CONFIG.siteUrl`), `robots.txt` i `sitemap.xml`. Jeśli używasz innej domeny, zamień go wszędzie.
