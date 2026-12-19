@@ -403,7 +403,7 @@ function renderSummary(list, act, cats) {
   const note = $('#laureatNote');
   if (state.laureat) {
     note.classList.remove('hidden');
-    setHTML(note, `<strong>Przyjęcie w pierwszej kolejności.</strong> Laureat jest przyjmowany przed innymi kandydatami – liczymy to jako 200 pkt. Twój wynik bez tego: ${fmt(r.rawH)} pkt.`);
+    setHTML(note, `<strong>Przyjęcie w pierwszej kolejności.</strong> Laureat jest przyjmowany przed innymi kandydatami (art. 132 Prawa oświatowego) – dla uproszczenia pokazujemy to jako 200 pkt. Twój wynik bez tego: ${fmt(r.rawH)} pkt.`);
   } else note.classList.add('hidden');
 
   const best = bestRealProfile(list);
@@ -910,8 +910,8 @@ function buildPdfDoc() {
 
       { text: '4. Dopasowane licea w Łodzi', style: 'h2', pageBreak: 'before' },
       ...catBlock('dream', 'Lista Marzeń', 'Próg do +10 pkt powyżej Twojego wyniku – warto walczyć na 1. pozycji.'),
-      ...catBlock('real', 'Szkoły Realne', 'Twój wynik mieści się w widełkach progów.'),
-      ...catBlock('safe', 'Szkoły Bezpieczne', 'Próg o 20–30 pkt (lub więcej) poniżej Twojego wyniku – bardzo duża szansa przyjęcia.'),
+      ...catBlock('real', 'Szkoły Realne', 'Twój wynik jest równy lub wyższy od najniższego progu, ale o mniej niż 20 pkt, i niższy od najwyższego progu.'),
+      ...catBlock('safe', 'Szkoły Bezpieczne', 'Twój wynik jest co najmniej 20 pkt wyższy od najniższego progu albo przekracza najwyższy próg.'),
       ...catBlock('out', 'Na razie poza zasięgiem', 'Próg ponad 10 pkt powyżej Twojego wyniku.'),
 
       { text: '5. Symulator korepetycji – ile procent brakuje', style: 'h2' },
@@ -958,6 +958,7 @@ function applyConfigText() {
 buildInputs();
 syncInputsFromState();
 applyConfigText();
+if (!safeHttpsUrl(CONFIG.leadEndpoint) && !isEmail(CONFIG.leadEmail)) { $('#leadForm').classList.add('hidden'); $('#leadOff').classList.remove('hidden'); $('#leadChips').classList.add('hidden'); }
 bindEvents();
 render();
 })();

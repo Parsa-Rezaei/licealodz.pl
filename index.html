@@ -137,7 +137,7 @@
       "name": "Co oznaczają Lista Marzeń, Szkoły Realne i Szkoły Bezpieczne?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Lista Marzeń to szkoły, których najniższy próg jest maksymalnie 10 pkt wyżej niż Twój wynik. Szkoły Realne to szkoły, w których Twój wynik mieści się w widełkach progów (jest wyższy od najniższego progu o mniej niż 20 pkt). Szkoły Bezpieczne mają najniższy próg co najmniej 20 pkt poniżej Twojego wyniku albo Twój wynik przekracza najwyższy próg w szkole."
+        "text": "Lista Marzeń to szkoły, których najniższy próg jest o 0,01–10 pkt wyższy niż Twój wynik. Szkoła Realna: Twój wynik jest równy lub wyższy od najniższego progu szkoły, ale o mniej niż 20 pkt, i niższy od jej najwyższego progu. Szkoła Bezpieczna: Twój wynik jest co najmniej 20 pkt wyższy od najniższego progu szkoły albo przekracza jej najwyższy próg. Szkoły z progiem ponad 10 pkt wyżej są oznaczone jako „poza zasięgiem”."
       }
     },
     {
@@ -161,7 +161,7 @@
       "name": "Co daje tytuł laureata konkursu kuratoryjnego?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Zgodnie z art. 132 ustawy Prawo oświatowe laureaci i finaliści ogólnopolskich olimpiad przedmiotowych oraz laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim są przyjmowani do publicznej szkoły ponadpodstawowej w pierwszej kolejności. Kalkulator pokazuje to jako 200 pkt."
+        "text": "Zgodnie z art. 132 ustawy Prawo oświatowe laureaci i finaliści ogólnopolskich olimpiad przedmiotowych oraz laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim są przyjmowani do publicznej szkoły ponadpodstawowej w pierwszej kolejności. Prawo mówi o pierwszeństwie w przyjęciu, a nie o punktach – kalkulator dla uproszczenia pokazuje wtedy 200 pkt."
       }
     },
     {
@@ -359,7 +359,7 @@
               </details>
             </div>
             <label class="switch py-3">
-              <span><span class="font-medium">Laureat konkursu kuratoryjnego</span> <span class="text-muted">przyjęcie poza kolejnością (200 pkt)</span><br><span class="text-sm text-muted">Także laureat lub finalista olimpiady ogólnopolskiej (art. 132 Prawa oświatowego).</span></span>
+              <span><span class="font-medium">Laureat konkursu kuratoryjnego</span> <span class="text-muted">przyjęcie w pierwszej kolejności</span><br><span class="text-sm text-muted">Także laureat lub finalista olimpiady ogólnopolskiej (art. 132 Prawa oświatowego). Prawo nie liczy tu punktów – kalkulator dla uproszczenia pokazuje 200 pkt.</span></span>
               <input type="checkbox" id="laureat">
             </label>
           </div>
@@ -409,9 +409,9 @@
       <button type="button" id="shareBtn" class="btn btn-ghost text-sm">Udostępnij</button>
     </div>
     <ul class="mt-5 grid grid-cols-1 gap-2 text-sm text-muted sm:grid-cols-3">
-      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true"></span><span><strong class="text-ink">Marzenie</strong> – próg do 10 pkt wyżej niż Twój wynik. Warto wpisać na 1. miejsce.</span></li>
-      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span><span><strong class="text-ink">Realna</strong> – mieścisz się w widełkach progów.</span></li>
-      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-green-700" aria-hidden="true"></span><span><strong class="text-ink">Bezpieczna</strong> – próg 20–30 pkt (lub więcej) niżej. Bardzo duża szansa.</span></li>
+      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true"></span><span><strong class="text-ink">Marzenie</strong> – najniższy próg jest o 0,01–10 pkt wyższy niż twój wynik. Warto wpisać na 1. miejsce.</span></li>
+      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span><span><strong class="text-ink">Realna</strong> – twój wynik jest równy lub wyższy od najniższego progu szkoły, ale o mniej niż 20 pkt, i niższy od jej najwyższego progu.</span></li>
+      <li class="flex items-start gap-2"><span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-green-700" aria-hidden="true"></span><span><strong class="text-ink">Bezpieczna</strong> – twój wynik jest co najmniej 20 pkt wyższy od najniższego progu szkoły albo przekracza jej najwyższy próg.</span></li>
     </ul>
     <div class="mt-6 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filtr liceów">
       <button type="button" class="tab" data-tab="all" aria-pressed="true">Wszystkie <span id="cnt-all" class="tabular-nums">32</span></button>
@@ -423,7 +423,7 @@
     <label for="schoolSearch" class="sr-only">Szukaj liceum</label>
     <input type="search" id="schoolSearch" maxlength="60" autocomplete="off" placeholder="Szukaj liceum, np. Kopernika" class="field mt-3 w-full sm:max-w-sm">
     <ul id="schoolList" class="mt-2 divide-y divide-line" aria-live="polite"></ul>
-    <p class="mt-4 text-sm text-muted">Progi to najniższy i najwyższy próg klas w danym liceum z <span data-config="dataYearLabel"></span> według zestawień serwisów edukacyjnych (m.in. otouczelnie.pl) – nie są to dane urzędowe. Co roku progi się zmieniają; wiążące informacje podają szkoły i system naboru.</p>
+    <p class="mt-4 text-sm text-muted">Progi to najniższy i najwyższy próg klas w danym liceum z <span data-config="dataYearLabel">rekrutacji 2026 (rok szkolny 2026/2027)</span> według zestawień serwisów edukacyjnych (m.in. otouczelnie.pl) – nie są to dane urzędowe. Co roku progi się zmieniają; wiążące informacje podają szkoły i system naboru.</p>
   </div>
 </section>
 
@@ -471,11 +471,16 @@
         <h2 id="kor-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Korepetycje i Kursy Ósmoklasisty w Łodzi</h2>
         <p class="mt-1 text-muted">Matematyka · Język polski · Język angielski</p>
         <p class="mt-4 text-muted">Egzamin to połowa punktów. +10% z matematyki lub polskiego to +3,5 pkt – często tyle brakuje do wymarzonej klasy. Zostaw kontakt, a odezwie się nauczyciel z Łodzi (stacjonarnie lub online). Zgłoszenie jest bezpłatne.</p>
-        <div class="mt-5 flex flex-wrap gap-2">
+        <div id="leadChips" class="mt-5 flex flex-wrap gap-2">
           <a href="#leadForm" data-subject="Matematyka" class="btn btn-ghost text-sm">Matematyka</a>
           <a href="#leadForm" data-subject="Język polski" class="btn btn-ghost text-sm">Polski</a>
           <a href="#leadForm" data-subject="Język angielski" class="btn btn-ghost text-sm">Angielski</a>
         </div>
+      </div>
+
+      <div id="leadOff" class="hidden rounded-2xl border border-line bg-white p-5 sm:p-6">
+        <h3 class="text-lg font-semibold">Formularz chwilowo wyłączony</h3>
+        <p class="mt-2 text-muted">Zgłoszenia przez formularz nie są teraz przyjmowane i żadne dane nie są nigdzie wysyłane. Napisz lub zadzwoń: <a href="/kontakt" class="link">strona Kontakt</a>.</p>
       </div>
 
       <form id="leadForm" method="post" action="#" class="rounded-2xl border border-line bg-white p-5 sm:p-6" novalidate>
@@ -608,7 +613,7 @@
       </details>
       <details class="py-1">
         <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Co oznaczają Lista Marzeń, Szkoły Realne i Szkoły Bezpieczne?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
-        <p class="pb-4 text-muted">Lista Marzeń to szkoły, których najniższy próg jest maksymalnie 10 pkt wyżej niż Twój wynik. Szkoły Realne to szkoły, w których Twój wynik mieści się w widełkach progów (jest wyższy od najniższego progu o mniej niż 20 pkt). Szkoły Bezpieczne mają najniższy próg co najmniej 20 pkt poniżej Twojego wyniku albo Twój wynik przekracza najwyższy próg w szkole.</p>
+        <p class="pb-4 text-muted">Lista Marzeń to szkoły, których najniższy próg jest o 0,01–10 pkt wyższy niż Twój wynik. Szkoła Realna: Twój wynik jest równy lub wyższy od najniższego progu szkoły, ale o mniej niż 20 pkt, i niższy od jej najwyższego progu. Szkoła Bezpieczna: Twój wynik jest co najmniej 20 pkt wyższy od najniższego progu szkoły albo przekracza jej najwyższy próg. Szkoły z progiem ponad 10 pkt wyżej są oznaczone jako „poza zasięgiem”.</p>
       </details>
       <details class="py-1">
         <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Do ilu szkół mogę złożyć wniosek w rekrutacji do szkół średnich?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
@@ -620,7 +625,7 @@
       </details>
       <details class="py-1">
         <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Co daje tytuł laureata konkursu kuratoryjnego?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
-        <p class="pb-4 text-muted">Zgodnie z art. 132 ustawy Prawo oświatowe laureaci i finaliści ogólnopolskich olimpiad przedmiotowych oraz laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim są przyjmowani do publicznej szkoły ponadpodstawowej w pierwszej kolejności. Kalkulator pokazuje to jako 200 pkt.</p>
+        <p class="pb-4 text-muted">Zgodnie z art. 132 ustawy Prawo oświatowe laureaci i finaliści ogólnopolskich olimpiad przedmiotowych oraz laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim są przyjmowani do publicznej szkoły ponadpodstawowej w pierwszej kolejności. Prawo mówi o pierwszeństwie w przyjęciu, a nie o punktach – kalkulator dla uproszczenia pokazuje wtedy 200 pkt.</p>
       </details>
       <details class="py-1">
         <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-3 font-semibold"><h3>Czy wynik z kalkulatora gwarantuje przyjęcie do liceum?</h3><span class="text-muted" aria-hidden="true">+</span></summary>
@@ -657,7 +662,7 @@
       <div class="max-w-md">
         <p class="font-bold text-ink">licealodz<span class="text-accent">.pl</span></p>
         <p class="mt-2">Niezależne, bezpłatne narzędzie dla ósmoklasistów i rodziców z Łodzi. Nie jest stroną urzędu, kuratorium ani szkoły.</p>
-        <p class="mt-2">Zasady punktacji: Dz. U. 2025 poz. 464. Progi z <span data-config="dataYearLabel"></span>, dane orientacyjne (aktualizacja: <span data-config="dataUpdated"></span>). Wiążące są informacje szkół i systemu naboru.</p>
+        <p class="mt-2">Zasady punktacji: Dz. U. 2025 poz. 464. Progi z <span data-config="dataYearLabel">rekrutacji 2026 (rok szkolny 2026/2027)</span>, dane orientacyjne (aktualizacja: <span data-config="dataUpdated">24.10.2026</span>). Wiążące są informacje szkół i systemu naboru.</p>
       </div>
       <nav aria-label="Stopka" class="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
         <a href="/jak-liczyc-punkty" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Jak liczyć punkty do liceum</a>
@@ -685,15 +690,15 @@
       <button type="button" data-action="close-privacy" class="btn btn-ghost w-11 px-0" aria-label="Zamknij">✕</button>
     </div>
     <h3 class="mt-4 font-semibold text-ink">1. Administrator danych</h3>
-    <p>Administratorem danych osobowych przekazanych w formularzu jest <span data-config="ownerName"></span>, kontakt: <span data-config="ownerEmail"></span>.</p>
+    <p>Administratorem danych osobowych przekazanych w formularzu jest <span data-config="ownerName">Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź</span>, kontakt: <span data-config="ownerEmail"><!--email_off-->parsa.rezaei.2014@gmail.com<!--/email_off--></span>.</p>
     <h3 class="mt-4 font-semibold text-ink">2. Kalkulator</h3>
     <p>Dane wpisywane do kalkulatora (wyniki egzaminu, oceny, osiągnięcia) są przetwarzane wyłącznie w Twojej przeglądarce i zapisywane w jej pamięci lokalnej (localStorage), aby nie trzeba było wpisywać ich ponownie. Nie są wysyłane na żaden serwer. Plik PDF jest tworzony na Twoim urządzeniu.</p>
     <h3 class="mt-4 font-semibold text-ink">3. Formularz kontaktowy (korepetycje)</h3>
-    <p>Jeśli wyślesz formularz, przetwarzamy: imię, adres e-mail, numer telefonu (jeśli podasz), dzielnicę, wybrane przedmioty, formę zajęć, treść wiadomości oraz wynik z kalkulatora. Celem jest przedstawienie oferty korepetycji lub kursu. Podstawą prawną jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Dane mogą zostać przekazane partnerowi prowadzącemu zajęcia w Łodzi oraz dostawcy usługi obsługi formularzy. Dane przechowujemy do czasu wycofania zgody, nie dłużej niż 12 miesięcy.</p>
+    <p>Formularz zgłoszeń na korepetycje jest obecnie wyłączony i nie przesyła żadnych danych. Po jego uruchomieniu, jeśli go wyślesz, przetwarzamy: imię, adres e-mail, numer telefonu (jeśli podasz), dzielnicę, wybrane przedmioty, formę zajęć, treść wiadomości oraz wynik z kalkulatora. Celem jest przedstawienie oferty korepetycji lub kursu. Podstawą prawną jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Dane mogą zostać przekazane partnerowi prowadzącemu zajęcia w Łodzi oraz dostawcy usługi obsługi formularzy. Dane przechowujemy do czasu wycofania zgody, nie dłużej niż 12 miesięcy.</p>
     <h3 class="mt-4 font-semibold text-ink">4. Twoje prawa</h3>
     <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz prawo do wycofania zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania przed jej wycofaniem). Przysługuje Ci prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale niezbędne do otrzymania odpowiedzi.</p>
     <h3 class="mt-4 font-semibold text-ink">5. Pliki cookies i usługi zewnętrzne</h3>
-    <p>Strona nie ustawia plików cookies i nie pobiera skryptów ani czcionek z innych serwerów. Dostawca hostingu przetwarza adres IP i dane techniczne połączenia w celu dostarczenia strony i ochrony przed nadużyciami. Dane z formularza kontaktowego są przesyłane przez usługę <span data-config="formProcessor"></span>; dostawca ten może przetwarzać dane poza Europejskim Obszarem Gospodarczym na podstawie zabezpieczeń przewidzianych w rozdziale V RODO. Linki partnerskie prowadzą do stron partnerów, które mają własne zasady prywatności.</p>
+    <p>Strona nie ustawia plików cookies i nie pobiera skryptów ani czcionek z innych serwerów. Dostawca hostingu przetwarza adres IP i dane techniczne połączenia w celu dostarczenia strony i ochrony przed nadużyciami. Dane z formularza kontaktowego są przesyłane przez usługę <span data-config="formProcessor">Formspree, Inc. (USA)</span>; dostawca ten może przetwarzać dane poza Europejskim Obszarem Gospodarczym na podstawie zabezpieczeń przewidzianych w rozdziale V RODO. Linki partnerskie prowadzą do stron partnerów, które mają własne zasady prywatności.</p>
     <h3 class="mt-4 font-semibold text-ink">6. Usuwanie danych z przeglądarki</h3>
     <p>Przycisk „Wyczyść moje dane” w kalkulatorze usuwa z pamięci przeglądarki wszystkie zapisane wyniki i oceny.</p>
   </div>
