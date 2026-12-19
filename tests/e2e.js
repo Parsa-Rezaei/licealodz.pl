@@ -34,7 +34,8 @@ async function newContext(browser, { withHeaders = true, appPatch = null, viewpo
     const url = new URL(req.url());
     if (url.origin === ORIGIN) {
       const rel = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
-      const file = path.normalize(path.join(ROOT, rel));
+      let file = path.normalize(path.join(ROOT, rel));
+      if (!fs.existsSync(file) && fs.existsSync(file + '.html')) file += '.html';
       if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return route.fulfill({ status: 404, body: 'Not found' });
       let body = fs.readFileSync(file);
       if (appPatch && rel === '/assets/app.js') body = Buffer.from(appPatch(body.toString('utf8')));

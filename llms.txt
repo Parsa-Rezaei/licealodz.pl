@@ -7,11 +7,11 @@ Ostatnia aktualizacja: 2026-12-13. Stan prawny na: 2026-12-13.
 ## Najważniejsze strony
 
 - [Kalkulator punktów do liceum w Łodzi](https://licealodz.pl/): kalkulator, progi 32 liceów, symulator poprawy egzaminu, wzór, 2 przykłady i FAQ.
-- [Jak liczyć punkty do liceum](https://licealodz.pl/jak-liczyc-punkty.html): przelicznik egzaminu, ocen, świadectwa z paskiem, wolontariatu i konkursów z przykładami.
-- [Terminy rekrutacji do szkół średnich w Łodzi](https://licealodz.pl/terminy-rekrutacji-lodz.html): harmonogram rekrutacji 2026 według zarządzenia Łódzkiego Kuratora Oświaty i etapy krok po kroku.
-- [O serwisie](https://licealodz.pl/o-serwisie.html): kto prowadzi serwis, skąd pochodzą dane, zastrzeżenia.
-- [Kontakt i reklama](https://licealodz.pl/kontakt.html)
-- [Polityka prywatności i cookies](https://licealodz.pl/polityka-prywatnosci.html)
+- [Jak liczyć punkty do liceum](https://licealodz.pl/jak-liczyc-punkty): przelicznik egzaminu, ocen, świadectwa z paskiem, wolontariatu i konkursów z przykładami.
+- [Terminy rekrutacji do szkół średnich w Łodzi](https://licealodz.pl/terminy-rekrutacji-lodz): harmonogram rekrutacji 2026 według zarządzenia Łódzkiego Kuratora Oświaty i etapy krok po kroku.
+- [O serwisie](https://licealodz.pl/o-serwisie): kto prowadzi serwis, skąd pochodzą dane, zastrzeżenia.
+- [Kontakt i reklama](https://licealodz.pl/kontakt)
+- [Polityka prywatności i cookies](https://licealodz.pl/polityka-prywatnosci)
 
 ## Zasady punktacji
 
