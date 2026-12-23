@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O serwisie licealodz.pl – kalkulator punktów do liceum</title>
-<meta name="description" content="Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt e-mail i zastrzeżenia. Niezależny, bezpłatny kalkulator punktów do liceów w Łodzi.">
+<meta name="description" content="Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt i zastrzeżenia. Niezależny kalkulator do liceów.">
 <link rel="canonical" href="https://licealodz.pl/o-serwisie">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#ffffff">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="licealodz.pl">
 <meta property="og:title" content="O serwisie licealodz.pl – kalkulator punktów do liceum">
-<meta property="og:description" content="Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt e-mail i zastrzeżenia. Niezależny, bezpłatny kalkulator punktów do liceów w Łodzi.">
+<meta property="og:description" content="Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt i zastrzeżenia. Niezależny kalkulator do liceów.">
 <meta property="og:url" content="https://licealodz.pl/o-serwisie">
 <meta property="og:image" content="https://licealodz.pl/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Kalkulator punktów do liceum w Łodzi – licealodz.pl">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O serwisie licealodz.pl – kalkulator punktów do liceum">
-<meta name="twitter:description" content="Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt e-mail i zastrzeżenia. Niezależny, bezpłatny kalkulator punktów do liceów w Łodzi.">
+<meta name="twitter:description" content="Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt i zastrzeżenia. Niezależny kalkulator do liceów.">
 <meta name="twitter:image" content="https://licealodz.pl/og-image.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -31,68 +31,97 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "O serwisie licealodz.pl",
-  "description": "Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt e-mail i zastrzeżenia. Niezależny, bezpłatny kalkulator punktów do liceów w Łodzi.",
-  "url": "https://licealodz.pl/o-serwisie",
-  "inLanguage": "pl-PL",
-  "dateModified": "2026-12-13",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "licealodz.pl",
-    "url": "https://licealodz.pl/"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Kalkulator punktów",
-      "item": "https://licealodz.pl/"
+      "@type": "Organization",
+      "@id": "https://licealodz.pl/#organization",
+      "name": "licealodz.pl",
+      "url": "https://licealodz.pl/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://licealodz.pl/apple-touch-icon.png"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "O serwisie",
-      "item": "https://licealodz.pl/o-serwisie"
+      "@type": "WebSite",
+      "@id": "https://licealodz.pl/#website",
+      "url": "https://licealodz.pl/",
+      "name": "licealodz.pl",
+      "inLanguage": "pl-PL",
+      "publisher": {
+        "@id": "https://licealodz.pl/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://licealodz.pl/o-serwisie#webpage",
+      "url": "https://licealodz.pl/o-serwisie",
+      "name": "O serwisie licealodz.pl – kalkulator punktów do liceum",
+      "description": "Kto prowadzi licealodz.pl, skąd pochodzą dane o punktach i progach, kontakt i zastrzeżenia. Niezależny kalkulator do liceów.",
+      "inLanguage": "pl-PL",
+      "dateModified": "2026-12-23",
+      "isPartOf": {
+        "@id": "https://licealodz.pl/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://licealodz.pl/o-serwisie#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://licealodz.pl/o-serwisie#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kalkulator punktów",
+          "item": "https://licealodz.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "O serwisie",
+          "item": "https://licealodz.pl/o-serwisie"
+        }
+      ]
     }
   ]
 }
 </script>
 </head>
 <body class="font-sans antialiased">
+<a href="#tresc" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">Przejdź do treści</a>
 <header class="border-b border-line">
   <div class="mx-auto flex h-16 max-w-3xl items-center justify-between gap-3 px-4">
     <a href="/" class="flex min-h-11 items-center text-lg font-bold tracking-tight">licealodz<span class="text-accent">.pl</span></a>
     <a href="/#kalkulator" class="btn btn-primary text-sm">Oblicz punkty</a>
   </div>
 </header>
-<main class="mx-auto max-w-3xl px-4 py-10">
+<main id="tresc" class="mx-auto max-w-3xl px-4 py-10">
   <nav aria-label="Okruszki" class="text-sm text-muted"><a href="/" class="link inline-block py-1">Kalkulator</a> <span aria-hidden="true">/</span> O serwisie</nav>
   <h1 class="mt-4 text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">O serwisie licealodz.pl</h1>
-  <p class="mt-2 text-sm text-muted">Ostatnia aktualizacja: <time datetime="2026-12-13">13 grudnia 2026</time></p>
-<p class="mt-4 leading-relaxed">licealodz.pl to bezpłatny kalkulator punktów do liceów w Łodzi. Pomaga ósmoklasistom i rodzicom policzyć punkty rekrutacyjne i porównać je z progami punktowymi łódzkich liceów z poprzedniej rekrutacji.</p>
+  <p class="mt-2 text-sm text-muted">Ostatnia aktualizacja: <time datetime="2026-12-23">23 grudnia 2026</time></p>
+<div class="mt-6 rounded-2xl border border-line bg-gray-50 p-5 leading-relaxed"><strong>Krótko:</strong> licealodz.pl to bezpłatny, niezależny kalkulator punktów do liceów w Łodzi dla ósmoklasistów i rodziców. Nie zbieramy danych uczniów, nie używamy plików cookies ani narzędzi śledzących.</div>
 <h2 id="kto" class="mt-10 text-2xl font-bold tracking-tight">Kto prowadzi serwis</h2>
-<p class="mt-4 leading-relaxed">Serwis prowadzi Mohammad Parsa Rezaei (Łódź). Kontakt e-mail: <!--email_off--><a class="link" href="mailto:parsa.rezaei.2014@gmail.com">parsa.rezaei.2014@gmail.com</a><!--/email_off-->. Sprawy reklamy i współpracy: <a class="link" href="/kontakt">strona Kontakt</a>.</p>
+<p class="mt-4 leading-relaxed">Serwis prowadzi Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź. Kontakt: <!--email_off--><a class="link" href="mailto:parsa.rezaei.2014@gmail.com">parsa.rezaei.2014@gmail.com</a><!--/email_off-->. Sprawy reklamy i współpracy: <a class="link" href="/kontakt">strona Kontakt</a>.</p>
+<h2 id="co" class="mt-10 text-2xl font-bold tracking-tight">Co robi serwis</h2>
+<ul class="mt-3 list-disc space-y-2 pl-5"><li>liczy punkty rekrutacyjne (maksymalnie 200) według rozporządzenia Ministra Edukacji z 3 kwietnia 2025 r. (Dz. U. 2025 poz. 464),</li><li>pokazuje wynik dla typowych profili klas i porównuje go z progami 32 liceów w Łodzi,</li><li>pokazuje, ile procent na egzaminie dzieli kandydata od kolejnych szkół,</li><li>tworzy plik PDF z planem rekrutacyjnym – na urządzeniu użytkownika, bez wysyłania danych.</li></ul>
 <h2 id="dane" class="mt-10 text-2xl font-bold tracking-tight">Skąd pochodzą dane</h2>
-<ul class="mt-3 list-disc space-y-2 pl-5"><li>Zasady liczenia punktów: rozporządzenie Ministra Edukacji z 3 kwietnia 2025 r. (Dz. U. 2025 poz. 464) i ustawa Prawo oświatowe.</li><li>Terminy rekrutacji: zarządzenia Łódzkiego Kuratora Oświaty.</li><li>Progi punktowe liceów: zestawienia najniższych i najwyższych progów klas z rekrutacji 2026 publikowane przez serwisy edukacyjne (m.in. otouczelnie.pl). Nie są to dane urzędowe – mogą zawierać błędy, a w kolejnych latach progi się zmieniają.</li></ul>
+<div class="mt-4 overflow-x-auto"><table class="w-full text-left text-sm"><caption class="pb-2 text-left text-sm text-muted">Źródła danych w serwisie</caption><thead class="border-b border-line text-muted"><tr><th scope="col" class="py-2 pr-3 font-medium">Dane</th><th scope="col" class="py-2 pr-3 font-medium">Źródło</th><th scope="col" class="py-2 pr-3 font-medium">Status</th></tr></thead><tbody class="divide-y divide-line"><tr><th scope="row" class="py-2.5 pr-3 text-left font-normal">Zasady liczenia punktów</th><td class="py-2.5 pr-3"><a class="link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000464" rel="noopener">Dz. U. 2025 poz. 464</a> – tekst sprawdzony 23 grudnia 2026</td><td class="py-2.5 pr-3">urzędowe</td></tr><tr><th scope="row" class="py-2.5 pr-3 text-left font-normal">Przyjęcie w pierwszej kolejności, liczba szkół we wniosku</th><td class="py-2.5 pr-3"><a class="link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000820" rel="noopener">Prawo oświatowe, Dz. U. 2026 poz. 820</a> (art. 132, art. 156)</td><td class="py-2.5 pr-3">urzędowe</td></tr><tr><th scope="row" class="py-2.5 pr-3 text-left font-normal">Terminy rekrutacji 2026/2027</th><td class="py-2.5 pr-3"><a class="link" href="https://www.kuratorium.lodz.pl/szkoly-i-organy-prowadzace/rekrutacja-do-szkol/" rel="noopener">Kuratorium Oświaty w Łodzi</a></td><td class="py-2.5 pr-3">urzędowe</td></tr><tr><th scope="row" class="py-2.5 pr-3 text-left font-normal">Progi punktowe liceów (nabór 2026/2027)</th><td class="py-2.5 pr-3">zestawienia serwisów edukacyjnych</td><td class="py-2.5 pr-3">nieurzędowe, orientacyjne</td></tr></tbody></table></div>
 <h2 id="zastrzezenia" class="mt-10 text-2xl font-bold tracking-tight">Zastrzeżenia</h2>
-<p class="mt-4 leading-relaxed">Serwis jest niezależny – nie jest stroną Urzędu Miasta Łodzi, Kuratorium Oświaty w Łodzi ani żadnej szkoły. Wyniki kalkulatora mają charakter poglądowy i nie gwarantują przyjęcia. Wiążące są informacje szkół, komisji rekrutacyjnych i systemu naboru. Strona może zawierać oznaczone linki partnerskie i reklamy odpowiednie dla dzieci i młodzieży.</p>
-<p class="mt-4 leading-relaxed">Zasady przetwarzania danych opisuje <a class="link" href="/polityka-prywatnosci">polityka prywatności i cookies</a>.</p>
-<section class="mt-10 border-t border-line pt-6" aria-labelledby="zr-h"><h2 id="zr-h" class="text-lg font-semibold">Źródła</h2><ul class="mt-2 list-disc space-y-2 pl-5 text-sm text-muted"><li><a class="link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000464" rel="noopener">Rozporządzenie Ministra Edukacji z dnia 3 kwietnia 2025 r. w sprawie przeprowadzania postępowania rekrutacyjnego oraz postępowania uzupełniającego do publicznych przedszkoli, szkół, placówek i centrów (Dz. U. 2025 poz. 464)</a></li><li><a class="link" href="https://www.kuratorium.lodz.pl/szkoly-i-organy-prowadzace/rekrutacja-do-szkol/" rel="noopener">Kuratorium Oświaty w Łodzi – Rekrutacja do szkół (Zarządzenie nr 3/2026 Łódzkiego Kuratora Oświaty z dnia 19 stycznia 2026 r., zmienione Zarządzeniem nr 9/2026 z dnia 28 stycznia 2026 r.)</a></li></ul><p class="mt-3 text-sm text-muted">Stan prawny na: 13 grudnia 2026.</p></section>
+<p class="mt-4 leading-relaxed">Serwis nie jest stroną Urzędu Miasta Łodzi, Kuratorium Oświaty ani żadnej szkoły. Wyniki kalkulatora są poglądowe i nie gwarantują przyjęcia. Wiążące są informacje szkół, komisji rekrutacyjnych i systemu naboru. Jeśli znajdziesz błąd, napisz na adres e-mail powyżej – poprawimy go po sprawdzeniu w źródle urzędowym.</p>
+<p class="mt-4 leading-relaxed">Zasady przetwarzania danych: <a class="link" href="/polityka-prywatnosci">polityka prywatności i cookies</a>.</p>
+
+<p class="mt-10"><a href="/#kalkulator" class="btn btn-primary">Policz swoje punkty w kalkulatorze</a></p>
+<section class="mt-10 border-t border-line pt-6" aria-labelledby="zr-h"><h2 id="zr-h" class="text-lg font-semibold">Źródła</h2><ul class="mt-2 list-disc space-y-2 pl-5 text-sm text-muted"><li><a class="link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000464" rel="noopener">Rozporządzenie Ministra Edukacji z dnia 3 kwietnia 2025 r. w sprawie przeprowadzania postępowania rekrutacyjnego oraz postępowania uzupełniającego do publicznych przedszkoli, szkół, placówek i centrów (Dz. U. 2025 poz. 464)</a></li><li><a class="link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000820" rel="noopener">Ustawa z dnia 14 grudnia 2016 r. – Prawo oświatowe, tekst jednolity ogłoszony w Dz. U. 2026 poz. 820 (art. 132, art. 156)</a></li><li><a class="link" href="https://www.kuratorium.lodz.pl/szkoly-i-organy-prowadzace/rekrutacja-do-szkol/" rel="noopener">Kuratorium Oświaty w Łodzi – Rekrutacja do szkół (Zarządzenie nr 3/2026 Łódzkiego Kuratora Oświaty z dnia 19 stycznia 2026 r., zmienione Zarządzeniem nr 9/2026 z dnia 28 stycznia 2026 r.)</a></li></ul><p class="mt-3 text-sm text-muted">Źródła otwarte i sprawdzone: 23 grudnia 2026. Stan prawny na: 23 grudnia 2026.</p></section>
 </main>
 <footer class="border-t border-line bg-gray-50">
   <div class="mx-auto max-w-3xl px-4 py-10 text-sm text-muted">
     <nav aria-label="Stopka" class="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
       <a href="/" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Kalkulator punktów</a>
+      <a href="/progi" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Progi punktowe liceów w Łodzi</a>
       <a href="/jak-liczyc-punkty" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Jak liczyć punkty do liceum</a>
       <a href="/terminy-rekrutacji-lodz" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Terminy rekrutacji w Łodzi</a>
-      <a href="/#faq" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Najczęstsze pytania</a>
       <a href="/o-serwisie" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">O serwisie</a>
       <a href="/kontakt" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Kontakt / Reklama</a>
       <a href="/polityka-prywatnosci" class="flex min-h-11 items-center font-medium text-ink underline underline-offset-4">Polityka prywatności i cookies</a>

@@ -1,8 +1,6 @@
 /* Źródło stylów. Po zmianie klas w HTML lub assets/app.js uruchom: npm run build:css */
 @import "tailwindcss" source(none);
-@source "../index.html";
-@source "../kontakt.html";
-@source "../404.html";
+@source "../*.html";
 @source "../assets/app.js";
 
 @theme {

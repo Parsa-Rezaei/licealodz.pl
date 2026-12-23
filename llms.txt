@@ -1,31 +1,33 @@
 # licealodz.pl
 
-> Bezpłatny kalkulator punktów do liceów w Łodzi: liczy punkty rekrutacyjne (maks. 200) z egzaminu ósmoklasisty, ocen i osiągnięć i porównuje je z progami 32 łódzkich liceów.
+> Bezpłatny, niezależny kalkulator punktów do liceów w Łodzi. Liczy punkty rekrutacyjne (maks. 200) z egzaminu ósmoklasisty, ocen i osiągnięć i porównuje je z progami 32 łódzkich liceów z naboru 2026/2027. Przeznaczony dla uczniów rekrutujących na rok szkolny 2027/2028.
 
-Ostatnia aktualizacja: 2026-12-13. Stan prawny na: 2026-12-13.
+Ostatnia aktualizacja: 2026-12-23. Stan prawny na: 2026-12-23. Wszystkie liczby poniżej sprawdzono w tekstach urzędowych 23 grudnia 2026 r.
 
-## Najważniejsze strony
+## Najważniejsze fakty (zweryfikowane)
 
-- [Kalkulator punktów do liceum w Łodzi](https://licealodz.pl/): kalkulator, progi 32 liceów, symulator poprawy egzaminu, wzór, 2 przykłady i FAQ.
-- [Jak liczyć punkty do liceum](https://licealodz.pl/jak-liczyc-punkty): przelicznik egzaminu, ocen, świadectwa z paskiem, wolontariatu i konkursów z przykładami.
-- [Terminy rekrutacji do szkół średnich w Łodzi](https://licealodz.pl/terminy-rekrutacji-lodz): harmonogram rekrutacji 2026 według zarządzenia Łódzkiego Kuratora Oświaty i etapy krok po kroku.
-- [O serwisie](https://licealodz.pl/o-serwisie): kto prowadzi serwis, skąd pochodzą dane, zastrzeżenia.
-- [Kontakt i reklama](https://licealodz.pl/kontakt)
+- Maksymalnie 200 punktów: do 100 za egzamin ósmoklasisty i do 100 za świadectwo i osiągnięcia.
+- Egzamin: wynik % z języka polskiego i matematyki × 0,35, z języka obcego nowożytnego × 0,3 (§ 3 rozporządzenia).
+- Oceny z czterech przedmiotów (polski, matematyka i dwa wskazane przez szkołę): celujący 18, bardzo dobry 17, dobry 14, dostateczny 8, dopuszczający 2 pkt (§ 4).
+- Świadectwo z wyróżnieniem 7 pkt (§ 5). Wolontariat 3 pkt (§ 7). Konkursy i inne szczególne osiągnięcia: łącznie maks. 18 pkt (§ 6).
+- Laureaci i finaliści olimpiad ogólnopolskich oraz laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim są przyjmowani w pierwszej kolejności (art. 132 Prawa oświatowego) – to pierwszeństwo, nie punkty.
+- Wniosek można złożyć do nie więcej niż trzech publicznych szkół, chyba że organ prowadzący dopuści więcej (art. 156 Prawa oświatowego).
+- Rekrutacja 2026/2027 w Łodzi: wnioski od 27 kwietnia (godz. 12:00) do 21 maja 2026 r. (godz. 15:00); wyniki egzaminu 3 lipca; lista zakwalifikowanych 15 lipca; lista przyjętych 21 lipca 2026 r. (Zarządzenie nr 3/2026 Łódzkiego Kuratora Oświaty, zmienione zarządzeniem nr 9/2026).
+- Terminy rekrutacji na rok szkolny 2027/2028: na 23 grudnia 2026 r. nie opublikowano ich na stronie kuratorium – nie podajemy dat.
+- Progi punktowe liceów pochodzą z nieurzędowych zestawień naboru 2026/2027 i są tylko orientacyjne.
+
+## Strony
+
+- [Kalkulator punktów do liceum w Łodzi](https://licealodz.pl/): kalkulator, wzór, przykłady, FAQ.
+- [Progi punktowe liceów w Łodzi](https://licealodz.pl/progi): najniższy i najwyższy próg klas 32 liceów (nabór 2026/2027).
+- [Jak liczyć punkty do liceum](https://licealodz.pl/jak-liczyc-punkty): przeliczniki, tabele i 2 przykłady.
+- [Terminy rekrutacji do liceów w Łodzi](https://licealodz.pl/terminy-rekrutacji-lodz): harmonogram 2026/2027 i informacja o 2027/2028.
+- [O serwisie](https://licealodz.pl/o-serwisie): kto prowadzi serwis, źródła danych.
+- [Kontakt](https://licealodz.pl/kontakt)
 - [Polityka prywatności i cookies](https://licealodz.pl/polityka-prywatnosci)
-
-## Zasady punktacji
-
-- Egzamin ósmoklasisty (maks. 100 pkt): wynik % z języka polskiego × 0,35 + z matematyki × 0,35 + z języka obcego nowożytnego × 0,30.
-- Oceny (maks. 72 pkt): język polski, matematyka i 2 przedmioty wskazane przez szkołę; celujący 18, bardzo dobry 17, dobry 14, dostateczny 8, dopuszczający 2.
-- Świadectwo z wyróżnieniem: 7 pkt. Wolontariat: 3 pkt. Konkursy i inne szczególne osiągnięcia: maks. 18 pkt.
-- Laureaci konkursów przedmiotowych o zasięgu wojewódzkim i ponadwojewódzkim oraz laureaci i finaliści olimpiad ogólnopolskich są przyjmowani w pierwszej kolejności (art. 132 ustawy – Prawo oświatowe).
 
 ## Źródła
 
-- Rozporządzenie Ministra Edukacji z dnia 3 kwietnia 2025 r. w sprawie przeprowadzania postępowania rekrutacyjnego oraz postępowania uzupełniającego do publicznych przedszkoli, szkół, placówek i centrów (Dz. U. 2025 poz. 464): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000464
-- Ustawa z dnia 14 grudnia 2016 r. – Prawo oświatowe (art. 132, art. 156).
-- Zarządzenie nr 3/2026 Łódzkiego Kuratora Oświaty z dnia 19 stycznia 2026 r. (zmienione Zarządzeniem nr 9/2026): https://www.kuratorium.lodz.pl/szkoly-i-organy-prowadzace/rekrutacja-do-szkol/
-
-## Uwagi
-
-Progi liceów pochodzą z zestawień rekrutacji 2026 publikowanych przez serwisy edukacyjne (dane nieurzędowe) i co roku się zmieniają. Serwis nie jest stroną urzędu, kuratorium ani szkoły.
+- [Rozporządzenie Ministra Edukacji z dnia 3 kwietnia 2025 r. (Dz. U. 2025 poz. 464)](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000464)
+- [Ustawa – Prawo oświatowe, tekst jednolity (Dz. U. 2026 poz. 820)](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000820)
+- [Kuratorium Oświaty w Łodzi – rekrutacja do szkół](https://www.kuratorium.lodz.pl/szkoly-i-organy-prowadzace/rekrutacja-do-szkol/)

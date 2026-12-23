@@ -98,6 +98,27 @@ async function main() {
   check((await page.inputValue('#exam-mat-range')) === '90', 'suwak zsynchronizowany z polem');
   check((await page.getAttribute('#sim-mat', 'max')) === '10', 'maks. suwaka symulatora = zapas procentów');
 
+  // --- przypadki brzegowe kalkulatora (ręcznie policzone)
+  const setCase = async (c) => {
+    for (const id of ['pol', 'mat', 'obcy']) { await page.fill(`#exam-${id}`, String(c[id])); await page.dispatchEvent(`#exam-${id}`, 'change'); }
+    for (const sId of ['pol', 'mat', 'ang', 'fiz', 'bio', 'che', 'geo', 'his', 'wos', 'inf']) await page.check(`input[name="grade-${sId}"][value="${c.g}"]`);
+    for (const [id, v] of [['wyroznienie', c.wyr], ['wolontariat', c.wol]]) v ? await page.check('#' + id) : await page.uncheck('#' + id);
+    await page.fill('#konkursy', String(c.konk)); await page.dispatchEvent('#konkursy', 'change');
+    await page.selectOption('#profileSelect', 'custom'); await page.selectOption('#custom0', 'bio'); await page.selectOption('#custom1', 'che');
+    await sleep(200);
+    return { score: await txt('#totalScore'), xxvi: (await page.locator('#schoolList li', { hasText: 'XXVI LO' }).first().innerText()).replace(/\s+/g, ' ') };
+  };
+  const max = await setCase({ pol: 100, mat: 100, obcy: 100, g: 6, wyr: true, wol: true, konk: 18 });
+  check(max.score === '200,00', 'brzegowy: maksimum = 200,00 pkt');
+  const min = await setCase({ pol: 0, mat: 0, obcy: 0, g: 2, wyr: false, wol: false, konk: 0 });
+  check(min.score === '8,00', 'brzegowy: minimum (egzamin 0%, same dopuszczające) = 8,00 pkt');
+  const hit = await setCase({ pol: 45, mat: 44, obcy: 97, g: 6, wyr: true, wol: true, konk: 18 });
+  check(hit.score === '160,25' && /Realna/.test(hit.xxvi), `brzegowy: próg spełniony dokładnie (160,25 = próg XXVI LO) → Realna: ${hit.score}`);
+  const below = await setCase({ pol: 45, mat: 44, obcy: 97, g: 6, wyr: true, wol: true, konk: 17 });
+  check(below.score === '159,25' && /Marzenie/.test(below.xxvi) && /Brakuje 1,00 pkt/.test(below.xxvi), `brzegowy: 1 pkt poniżej progu (159,25) → Marzenie, brakuje 1,00: ${below.score}`);
+  await page.selectOption('#profileSelect', 'auto');
+  await setCase({ pol: 75, mat: 70, obcy: 85, g: 5, wyr: false, wol: true, konk: 0 });
+  await page.fill('#exam-mat', '90'); await page.dispatchEvent('#exam-mat', 'change'); await sleep(150);
   await page.check('#laureat');
   await sleep(100);
   check((await txt('#totalScore')) === '200,00' && (await txt('#cnt-safe')) === '32', 'laureat = 200 pkt, wszystkie szkoły bezpieczne');
@@ -127,7 +148,7 @@ async function main() {
   check(!/https?:\/\/(?!licealodz\.pl|schema\.org|formspree\.io|isap\.sejm\.gov\.pl|www\.kuratorium\.lodz\.pl|parkowanielodz\.pl)[a-z0-9.-]+/i.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), 'index.html nie odwołuje się do obcych domen');
   const ld = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).flatMap(s => { const d = JSON.parse(s.textContent); return (d['@graph'] || [d]).map(x => x['@type']); }));
   check(['WebSite', 'Organization', 'WebApplication', 'WebPage', 'FAQPage'].every(t => ld.includes(t)), 'JSON-LD poprawny: ' + ld.join(','));
-  const faqLd = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => JSON.parse(s.textContent)).find(d => d['@type'] === 'FAQPage').mainEntity.map(q => q.name));
+  const faqLd = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).flatMap(s => { const d = JSON.parse(s.textContent); return d['@graph'] || [d]; }).find(d => d['@type'] === 'FAQPage').mainEntity.map(q => q.name));
   const faqVisible = await page.$$eval('#faq summary h3', els => els.map(e => e.textContent.trim()));
   check(JSON.stringify(faqLd) === JSON.stringify(faqVisible), 'FAQ w JSON-LD = widoczne FAQ (' + faqVisible.length + ')');
 

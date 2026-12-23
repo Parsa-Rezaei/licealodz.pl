@@ -1,4 +1,4 @@
-# licealodz.pl – wszystkie roboty, w tym wyszukiwarki i asystenci AI, mogą indeksować całą stronę.
+# licealodz.pl – wszystkie roboty (wyszukiwarki i asystenci AI) mogą czytać całą stronę.
 User-agent: *
 Allow: /
 
@@ -8,13 +8,19 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
@@ -23,7 +29,13 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-User-agent: Applebot
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://licealodz.pl/sitemap.xml

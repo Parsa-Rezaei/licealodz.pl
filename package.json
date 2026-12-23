@@ -7,7 +7,7 @@
   "scripts": {
     "build": "npm run build:css && node scripts/sitemap.mjs",
     "build:css": "tailwindcss -i src/input.css -o assets/styles.css --minify",
-    "test": "node tests/e2e.js"
+    "test": "node tests/seo.js && node tests/e2e.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.18",

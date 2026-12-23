@@ -17,3 +17,6 @@
   X-Robots-Tag: noindex
 /tests/*
   X-Robots-Tag: noindex
+
+/llms.txt
+  X-Robots-Tag: noindex
