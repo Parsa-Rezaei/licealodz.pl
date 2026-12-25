@@ -48,6 +48,7 @@ async function newContext(browser, { withHeaders = true, appPatch = null, viewpo
     if (url.origin === 'https://evil.test') {
       return route.fulfill({ status: 200, contentType: 'text/html', body: `<iframe id="f" src="${ORIGIN}/" width="800" height="600"></iframe>` });
     }
+    if (req.url() === 'https://aiweblifting.com/widget.js') return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
     external.push(req.url());
     return route.abort();
   });
@@ -145,7 +146,7 @@ async function main() {
   check(!/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/.test(html), 'brak skryptów inline w index.html');
   check(!/\son[a-z]+=/i.test(html), 'brak atrybutów on* (inline event handlers)');
   check(!/style=/.test(html), 'brak atrybutów style w index.html');
-  check(!/https?:\/\/(?!licealodz\.pl|schema\.org|formspree\.io|isap\.sejm\.gov\.pl|www\.kuratorium\.lodz\.pl|parkowanielodz\.pl)[a-z0-9.-]+/i.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), 'index.html nie odwołuje się do obcych domen');
+  check(!/https?:\/\/(?!licealodz\.pl|schema\.org|formspree\.io|isap\.sejm\.gov\.pl|www\.kuratorium\.lodz\.pl|parkowanielodz\.pl|aiweblifting\.com|storage\.googleapis\.com)[a-z0-9.-]+/i.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), 'index.html nie odwołuje się do obcych domen');
   const ld = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).flatMap(s => { const d = JSON.parse(s.textContent); return (d['@graph'] || [d]).map(x => x['@type']); }));
   check(['WebSite', 'Organization', 'WebApplication', 'WebPage', 'FAQPage'].every(t => ld.includes(t)), 'JSON-LD poprawny: ' + ld.join(','));
   const faqLd = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).flatMap(s => { const d = JSON.parse(s.textContent); return d['@graph'] || [d]; }).find(d => d['@type'] === 'FAQPage').mainEntity.map(q => q.name));

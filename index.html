@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://aiweblifting.com; style-src 'self'; img-src 'self' https://aiweblifting.com; font-src 'self'; connect-src 'self' https://formspree.io https://aiweblifting.com wss://aiweblifting.com; form-action 'self'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://aiweblifting.com; media-src https://aiweblifting.com https://storage.googleapis.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalkulator punktów do liceum Łódź 2027/2028 – progi 32 LO</title>
@@ -736,6 +736,7 @@
     </div>
     <h3 class="mt-4 font-semibold text-ink">1. Administrator danych</h3>
     <p>Administratorem danych osobowych przekazanych w formularzu jest <span data-config="ownerName">Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź</span>, kontakt: <span data-config="ownerEmail"><!--email_off-->parsa.rezaei.2014@gmail.com<!--/email_off--></span>.</p>
+<p><strong>Czat i asystent głosowy AI.</strong> Na stronie działa czat tekstowy i głosowy AiWebLifting (aiweblifting.com). Odpowiada sztuczna inteligencja, nie człowiek, i może się mylić. Skrypt czatu ładuje się z serwera aiweblifting.com, który otrzymuje techniczne dane połączenia (np. adres IP). Czat może otrzymać adres i tytuł strony, tekst widoczny na stronie (do ok. 5000 znaków) oraz to, co napiszesz lub powiesz w czacie. Formularze i kalkulatory same nie wysyłają wpisanych danych, ale dane wyświetlone na ekranie (np. w wyniku lub podglądzie dokumentu) mogą trafić do czatu – to wyjątek od zapewnień, że dane zostają tylko w przeglądarce. Mikrofon działa tylko po Twojej zgodzie w przeglądarce. Czat zapisuje ustawienia i ostatnie wiadomości w pamięci przeglądarki (localStorage), od 30 minut do ok. 14 dni. Nie podawaj w czacie numeru PESEL, danych o zdrowiu, numerów kont ani haseł. Podstawa: art. 6 ust. 1 lit. f RODO (odpowiadanie na pytania użytkowników). Jeśli masz mniej niż 16 lat, korzystaj z czatu razem z rodzicem lub opiekunem.</p>
     <h3 class="mt-4 font-semibold text-ink">2. Kalkulator</h3>
     <p>Dane wpisywane do kalkulatora (wyniki egzaminu, oceny, osiągnięcia) są przetwarzane wyłącznie w Twojej przeglądarce i zapisywane w jej pamięci lokalnej (localStorage), aby nie trzeba było wpisywać ich ponownie. Nie są wysyłane na żaden serwer. Plik PDF jest tworzony na Twoim urządzeniu.</p>
     <h3 class="mt-4 font-semibold text-ink">3. Formularz kontaktowy (korepetycje)</h3>
@@ -743,12 +744,13 @@
     <h3 class="mt-4 font-semibold text-ink">4. Twoje prawa</h3>
     <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz prawo do wycofania zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania przed jej wycofaniem). Przysługuje Ci prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale niezbędne do otrzymania odpowiedzi.</p>
     <h3 class="mt-4 font-semibold text-ink">5. Pliki cookies i usługi zewnętrzne</h3>
-    <p>Strona nie ustawia plików cookies i nie pobiera skryptów ani czcionek z innych serwerów. Dostawca hostingu przetwarza adres IP i dane techniczne połączenia w celu dostarczenia strony i ochrony przed nadużyciami. Dane z formularza kontaktowego są przesyłane przez usługę <span data-config="formProcessor">Formspree, Inc. (USA)</span>; dostawca ten może przetwarzać dane poza Europejskim Obszarem Gospodarczym na podstawie zabezpieczeń przewidzianych w rozdziale V RODO. Linki partnerskie prowadzą do stron partnerów, które mają własne zasady prywatności.</p>
+    <p>Strona nie ustawia plików cookies i nie pobiera czcionek z innych serwerów (jedyny zewnętrzny skrypt to czat AI). Dostawca hostingu przetwarza adres IP i dane techniczne połączenia w celu dostarczenia strony i ochrony przed nadużyciami. Dane z formularza kontaktowego są przesyłane przez usługę <span data-config="formProcessor">Formspree, Inc. (USA)</span>; dostawca ten może przetwarzać dane poza Europejskim Obszarem Gospodarczym na podstawie zabezpieczeń przewidzianych w rozdziale V RODO. Linki partnerskie prowadzą do stron partnerów, które mają własne zasady prywatności.</p>
     <h3 class="mt-4 font-semibold text-ink">6. Usuwanie danych z przeglądarki</h3>
     <p>Przycisk „Wyczyść moje dane” w kalkulatorze usuwa z pamięci przeglądarki wszystkie zapisane wyniki i oceny.</p>
   </div>
 </dialog>
 
 <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 lg:bottom-6"></div>
+<script src="https://aiweblifting.com/widget.js" data-client="licealodz-pl" data-token="4f1224ab-5a7f-49c8-ac4c-9fbfd6723b2f" async></script>
 </body>
 </html>

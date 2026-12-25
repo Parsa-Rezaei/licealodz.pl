@@ -1,11 +1,11 @@
 # Nagłówki bezpieczeństwa HTTP – działają na Cloudflare Pages i Netlify (GitHub Pages ignoruje ten plik).
 # Jeśli zmienisz dostawcę formularza, zmień też "connect-src" (tutaj i w index.html).
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://aiweblifting.com; style-src 'self'; img-src 'self' https://aiweblifting.com; font-src 'self'; connect-src 'self' https://formspree.io https://aiweblifting.com wss://aiweblifting.com; form-action 'self'; base-uri 'none'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests; frame-src https://aiweblifting.com; media-src https://aiweblifting.com https://storage.googleapis.com
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Permissions-Policy: camera=(), microphone=(self "https://aiweblifting.com"), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
   Cross-Origin-Opener-Policy: same-origin
 
